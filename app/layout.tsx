@@ -3,7 +3,8 @@ import { Figtree } from "next/font/google";
 import "./globals.css";
 import Header from "./components/ui/Header";
 import Footer from "./components/ui/Footer";
-import { AuthProvider } from "@/lib/contexts/AuthContext";
+// Parked with the account-dependent features; restore when those pages return.
+// import { AuthProvider } from "@/lib/contexts/AuthContext";
 import { Analytics } from "@vercel/analytics/next";
 
 const figtree = Figtree({
@@ -26,11 +27,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${figtree.className} antialiased`}>
-        <AuthProvider>
-          <Header />
-          {children}
-          <Footer />
-        </AuthProvider>
+        {/* <AuthProvider> — intentionally disabled for the public four-page site. */}
+        <Header />
+        {children}
+        <Footer />
+        {/* </AuthProvider> */}
         <Analytics />
       </body>
     </html>
