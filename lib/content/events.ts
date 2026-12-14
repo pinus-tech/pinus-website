@@ -76,8 +76,8 @@ const ALBUM_URL = "https://hanshimawan26.github.io/pinus-album/albums";
 
 /**
  * Dated events (newest first) come from the PINUS photo album: names, dates,
- * places and links. Photos are not added yet: they need the album owner's OK
- * and the original files.
+ * places, links and photos. Photos are each album's cover image (1200px
+ * version), saved in public/events/, used with the album owner's permission.
  */
 export const FEATURED_EVENTS: readonly EventRecord[] = [
   {
@@ -88,8 +88,10 @@ export const FEATURED_EVENTS: readonly EventRecord[] = [
     description: "A Halloween costume party at Yusof Ishak House.",
     when: "1 November 2026",
     date: "2026-11-01",
-    imageAlt: "Members in Halloween costumes at Yusof Ishak House",
-    imageCaption: "Photo: Pinus Halloween 2026",
+    image: "/events/pinus-halloween-2026.webp",
+    imageAlt:
+      "Four members dressed as Ninja Turtles in green costumes at Pinus Halloween",
+    imageCredit: "Hans J. Himawan",
     href: `${ALBUM_URL}/halloween/`,
   },
   {
@@ -100,8 +102,9 @@ export const FEATURED_EVENTS: readonly EventRecord[] = [
     description: "An acai workshop at ERC, UTown, run by the Welfare team.",
     when: "10 October 2026",
     date: "2026-10-10",
-    imageAlt: "Members at the acai workshop at ERC, UTown",
-    imageCaption: "Photo: Acai Workshop",
+    image: "/events/acai-workshop-2026.webp",
+    imageAlt: "Members serving themselves at the acai workshop table at ERC, UTown",
+    imageCredit: "Hans J. Himawan",
     href: `${ALBUM_URL}/acai-workshop/`,
   },
   {
@@ -113,8 +116,9 @@ export const FEATURED_EVENTS: readonly EventRecord[] = [
     description: "Indonesia's Independence Day celebration at UTown Green.",
     when: "22 August 2026",
     date: "2026-08-22",
-    imageAlt: "Members celebrating Indonesia's Independence Day at UTown Green",
-    imageCaption: "Photo: AGUSNUS 2026",
+    image: "/events/agusnus-2026.webp",
+    imageAlt: "A member jumping in a sack race at AGUSNUS on UTown Green",
+    imageCredit: "Rayhan Adi Satrio",
     href: `${ALBUM_URL}/agusnus/`,
   },
   {
@@ -126,8 +130,10 @@ export const FEATURED_EVENTS: readonly EventRecord[] = [
     description: "Four days welcoming new students to NUS and PINUS.",
     when: "3 to 6 August 2026",
     date: "2026-08-03",
-    imageAlt: "New students taking part in Pinus Orientation activities",
-    imageCaption: "Photo: Pinus Orientation 2026",
+    image: "/events/pinus-orientation-2026.webp",
+    imageAlt:
+      "Pinus Orientation participants in purple shirts in a group photo in a lecture theatre",
+    imageCredit: "Rayhan Adi Satrio",
     href: `${ALBUM_URL}/pinus-ori/`,
   },
   // Yearly events without a confirmed next date. Add `date` once it is set.
