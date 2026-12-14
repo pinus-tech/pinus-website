@@ -1,0 +1,73 @@
+/*
+ * TEMPORARY PINUS Unity tokens, used by Badge, OrganisationCard and EventCard.
+ *
+ * Values and names are copied from the PINUS Unity spec (Colour, Shape, Elevation).
+ * Person 1 owns the shared token file. When it lands, delete this file and its
+ * imports: the components already use the same variable names.
+ *
+ * Dark mode: put data-theme="dark" on <html> or on one section.
+ */
+:root,
+[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-alt: #f5f5f5;
+  --surface: #ffffff;
+  --media-bg: #e5e5e5;
+  --media-dot: #9ba0bd;
+  --ink: #171717;
+  --ink-heading: #232e6e;
+  --ink-muted: #525252;
+  --eyebrow: #ac2a25;
+  --line: #e5e5e5;
+  --line-strong: #737373;
+  --hover-tint: #f2f2f6;
+  --focus-ring: #5f6795;
+  --brand-red: #f7423b;
+  --brand-yellow: #ebb727;
+  --brand-blue: #232e6e;
+
+  --tone-blue-bg: #f2f2f6;
+  --tone-blue-ink: #232e6e;
+  --tone-red-bg: #fef3f2;
+  --tone-red-ink: #ac2a25;
+  --tone-yellow-bg: #fdf9ee;
+  --tone-yellow-ink: #6f530d;
+  --tone-neutral-bg: #f5f5f5;
+  --tone-neutral-ink: #262626;
+
+  --radius-badge: 2px;
+  --radius-card: 4px;
+  --radius-media: 4px;
+  --radius-button: 4px;
+  --shadow-card-hover: 0 20px 40px -24px rgba(13, 18, 48, 0.35);
+}
+
+[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --bg-alt: #171717;
+  --surface: #141414;
+  --media-bg: #262626;
+  --media-dot: #9ba0bd;
+  --ink: #fafafa;
+  --ink-heading: #ffffff;
+  --ink-muted: #a3a3a3;
+  --eyebrow: #f0c859;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.5);
+  --hover-tint: rgba(255, 255, 255, 0.08);
+  --focus-ring: #ebb727;
+  --brand-red: #f7423b;
+  --brand-yellow: #ebb727;
+  --brand-blue: #5f6795;
+
+  --tone-blue-bg: rgba(155, 160, 189, 0.16);
+  --tone-blue-ink: #d7d9e4;
+  --tone-red-bg: rgba(248, 101, 96, 0.16);
+  --tone-red-ink: #fdcfce;
+  --tone-yellow-bg: rgba(235, 183, 39, 0.16);
+  --tone-yellow-ink: #f4d88a;
+  --tone-neutral-bg: rgba(255, 255, 255, 0.08);
+  --tone-neutral-ink: #e5e5e5;
+
+  --shadow-card-hover: 0 20px 40px -24px rgba(0, 0, 0, 0.7);
+}
