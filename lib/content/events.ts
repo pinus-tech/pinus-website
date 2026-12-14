@@ -55,6 +55,22 @@ export interface EventRecord {
   };
 }
 
+/** Text for the homepage Events section. */
+export const EVENTS_SECTION = {
+  eyebrow: "Events",
+  title: "Our events",
+  seeAllLabel: "See all events",
+  seeAllHref: "/events",
+  /** Shown when no featured event has a confirmed future date. */
+  noUpcoming: "No upcoming events are scheduled right now.",
+  followLabel: "Follow PINUS on Instagram for new dates",
+  /** Shown if the featured list is ever empty. */
+  empty: "Events will appear here once they are announced.",
+} as const;
+
+/** The homepage shows at most this many event cards (the design allows 3 or 6). */
+export const MAX_EVENT_CARDS = 6;
+
 /** PINUS community photo album, maintained by Hans J. Himawan. */
 const ALBUM_URL = "https://hanshimawan26.github.io/pinus-album/albums";
 
