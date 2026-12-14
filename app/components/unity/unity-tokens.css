@@ -21,6 +21,8 @@
   --line: #e5e5e5;
   --line-strong: #737373;
   --hover-tint: #f2f2f6;
+  --link: #232e6e;
+  --link-hover: #ac2a25;
   --focus-ring: #5f6795;
   --brand-red: #f7423b;
   --brand-yellow: #ebb727;
@@ -55,6 +57,8 @@
   --line: rgba(255, 255, 255, 0.14);
   --line-strong: rgba(255, 255, 255, 0.5);
   --hover-tint: rgba(255, 255, 255, 0.08);
+  --link: #f0c859;
+  --link-hover: #f4d88a;
   --focus-ring: #ebb727;
   --brand-red: #f7423b;
   --brand-yellow: #ebb727;

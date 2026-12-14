@@ -22,6 +22,14 @@ export interface OrganisationRecord {
   href?: string;
 }
 
+/** Heading text for the homepage Organisations section. */
+export const ORGANISATIONS_SECTION = {
+  eyebrow: "Organisations",
+  title: "Our organisations",
+  // CHECK: the lead is the design guide's example wording.
+  lead: "PINUS runs three organisations. Each one welcomes new members.",
+} as const;
+
 export const ORGANISATIONS: readonly OrganisationRecord[] = [
   {
     slug: "nuansa",
