@@ -89,7 +89,10 @@ export function EventCard({
   return (
     <article
       className={`relative flex h-full min-w-0 flex-col overflow-hidden rounded-[var(--radius-card)] border border-[var(--line)] bg-[var(--surface)] transition-shadow ${
-        wholeCardLinks ? "hover:shadow-[var(--shadow-card-hover)]" : ""
+        wholeCardLinks
+          ? // The whole card is the link, so the focus ring goes around the whole card.
+            "hover:shadow-[var(--shadow-card-hover)] has-[a:focus-visible]:outline has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-[3px] has-[a:focus-visible]:outline-[var(--focus-ring)]"
+          : ""
       }`}
     >
       <div className="relative aspect-[16/10] w-full border-b border-[var(--line)] bg-[var(--media-bg)]">
@@ -135,9 +138,11 @@ export function EventCard({
           {href ? (
             <SmartLink
               href={href}
-              className={`rounded-[2px] underline-offset-4 hover:underline ${focusRing} ${
-                // Stretch the title link over the whole card.
-                wholeCardLinks ? "after:absolute after:inset-0" : ""
+              className={`rounded-[2px] underline-offset-4 hover:underline ${
+                wholeCardLinks
+                  ? // Stretch the title link over the whole card; the card shows the focus ring.
+                    "outline-none after:absolute after:inset-0"
+                  : focusRing
               }`}
             >
               {title}

@@ -6,7 +6,8 @@ import "./unity-tokens.css";
  * without `src`). The caption names the photo that is needed.
  *
  * Person 1 owns the shared Media component; swap this for Media when it lands.
- * The graphic is decorative, so screen readers only hear the caption.
+ * The whole placeholder is hidden from screen readers: there is no photo to
+ * describe, and the caption is a note for the team, not content.
  */
 export function PhotoPlaceholder({
   caption,
@@ -18,9 +19,11 @@ export function PhotoPlaceholder({
 }) {
   const rotation = [0, 120, 240][seed % 3];
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[var(--media-bg)]">
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 overflow-hidden bg-[var(--media-bg)]"
+    >
       <svg
-        aria-hidden="true"
         viewBox="0 0 200 200"
         preserveAspectRatio="xMidYMid slice"
         className="h-full w-full"
