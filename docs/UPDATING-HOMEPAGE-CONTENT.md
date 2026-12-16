@@ -40,7 +40,7 @@ delete the lines marked "optional" that you don't need.
     imageAlt: "Members playing traditional games at AGUSNUS on UTown Green",
     imageCaption: "Photo: AGUSNUS 2027",  // optional: only used when there is no image
     imageCredit: "Photographer Name",     // optional: shown on the photo
-    href: "https://example.com/agusnus",  // optional: album or info page
+    href: "https://example.com/agusnus",  // optional: a PINUS page about the event
     signup: {                             // optional: see "Open sign-up"
       url: "https://forms.gle/your-form",
       closes: "2027-08-14",               // last day to sign up, YYYY-MM-DD
@@ -95,7 +95,11 @@ Nothing breaks if you leave it: the card just stops counting as upcoming. Good
 things to do:
 
 - add a photo and the photographer's name, and
-- point `href` to the photo album.
+- remove the `signup` block if it's still there (it is hidden anyway, but this
+  keeps the list tidy).
+
+Only link (`href`) to pages PINUS controls. Links to someone's personal site
+break when they move or delete it.
 
 For a yearly event, update `when` and `date` once the next date is confirmed.
 
@@ -128,7 +132,10 @@ image.
 
 Edit its record in `ORGANISATIONS` in `lib/content/organisations.ts`. The same
 rules apply: one-sentence `description`, a real `href` or none, and `imageAlt`
-that matches the photo. Organisation cards are cropped to a 4:5 shape, so a
+that matches the photo. When the link goes somewhere other than the
+organisation's own website, set `linkLabel` to say where, for example
+`linkLabel: "NUANSA on Instagram"`. Without it, the link reads "Learn about"
+and the organisation's name. Organisation cards are cropped to a 4:5 shape, so a
 photo with the people in the centre works best.
 
 ## Change the section headings or messages

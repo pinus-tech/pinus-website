@@ -19,6 +19,8 @@ export interface OrganisationCardProps {
   ratio?: string;
   /** Leave out when there is no real page: the card then has no link. */
   href?: string;
+  /** Link text. Defaults to "Learn about {name}". */
+  linkLabel?: string;
   /** Placeholder pattern, 0 to 2. */
   seed?: number;
 }
@@ -36,6 +38,7 @@ export function OrganisationCard({
   imageCaption,
   ratio = "4/5",
   href,
+  linkLabel: linkText = `Learn about ${name}`,
   seed = 0,
 }: OrganisationCardProps) {
   const isExternal = href?.startsWith("http");
@@ -43,14 +46,17 @@ export function OrganisationCard({
     "mt-4 inline-flex min-h-[44px] items-center gap-2 self-start rounded-[var(--radius-button)] text-[13px] font-bold uppercase leading-5 tracking-[0.1em] text-[var(--link)] underline-offset-4 hover:text-[var(--link-hover)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--focus-ring)]";
   const linkLabel = (
     <>
-      Learn about {name}
+      {linkText}
       {isExternal ? (
-        <ArrowUpRight
-          size={16}
-          strokeWidth={1.5}
-          aria-hidden="true"
-          className="shrink-0"
-        />
+        <>
+          <span className="sr-only"> (opens another site)</span>
+          <ArrowUpRight
+            size={16}
+            strokeWidth={1.5}
+            aria-hidden="true"
+            className="shrink-0"
+          />
+        </>
       ) : (
         <ArrowRight
           size={16}

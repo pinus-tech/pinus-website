@@ -20,27 +20,32 @@ export interface OrganisationRecord {
   imageCaption?: string;
   /** Where the card links to. Leave out if there is no real page yet. */
   href?: string;
+  /** Link text. Leave out for "Learn about {name}"; say where it goes, e.g. "NUANSA on Instagram". */
+  linkLabel?: string;
 }
 
 /** Heading text for the homepage Organisations section. */
-export const ORGANISATIONS_SECTION = {
+export const ORGANISATIONS_SECTION: {
+  eyebrow: string;
+  title: string;
+  /** Optional one-sentence intro under the title. Leave out for none. */
+  lead?: string;
+} = {
   eyebrow: "Organisations",
   title: "Our organisations",
-  // CHECK: the lead is the design guide's example wording.
-  lead: "PINUS runs three organisations. Each one welcomes new members.",
-} as const;
+};
 
 export const ORGANISATIONS: readonly OrganisationRecord[] = [
   {
     slug: "nuansa",
     name: "NUANSA",
     kind: "Cultural productions",
-    // CHECK: description wording.
     description:
       "Stages Indonesian cultural productions for the NUS community.",
     image: "/adhoc-thumbnail-latest-nuansa.jpeg",
     imageAlt: "NUANSA cast and crew on stage after a Keong Mas performance",
-    // CHECK: link (official page or Instagram), if any.
+    href: "https://www.instagram.com/nuansacp/",
+    linkLabel: "NUANSA on Instagram",
   },
   {
     slug: "misi-kami-peduli",
@@ -52,18 +57,18 @@ export const ORGANISATIONS: readonly OrganisationRecord[] = [
     image: "/adhoc-thumbnail-latest-mkp.jpeg",
     imageAlt:
       "Misi Kami Peduli volunteers holding their banner in Nias, North Sumatra, December 2024",
-    // CHECK: link, if any.
+    href: "https://www.misikamipeduli.com/",
   },
   {
     slug: "angklung-ensemble",
     name: "NUS CAC Angklung Ensemble",
     kind: "NUS Cultural Activity Club",
-    // CHECK: description wording.
+    // Summarised from the ensemble's About page (nusangklung.netlify.app/about).
     description:
-      "Plays the angklung, a traditional Indonesian bamboo instrument.",
+      "Founded in 2007, it plays the angklung, a traditional Indonesian bamboo instrument, at its yearly concert and at events in and outside NUS.",
     image: "/adhoc-thumbnail-angklung.jpg",
-    // CHECK: venue (looks like Saung Angklung Udjo) and who is in the photo.
     imageAlt: "A large group holding angklungs at Saung Angklung Udjo",
-    // CHECK: link, if any.
+    // Instagram: https://www.instagram.com/nusangklung/
+    href: "https://nusangklung.netlify.app/",
   },
 ];

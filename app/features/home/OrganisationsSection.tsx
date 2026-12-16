@@ -31,9 +31,11 @@ export default function OrganisationsSection() {
           >
             {title}
           </h2>
-          <p className="mt-4 text-lg leading-[30px] text-[var(--ink-muted)]">
-            {lead}
-          </p>
+          {lead ? (
+            <p className="mt-4 text-lg leading-[30px] text-[var(--ink-muted)]">
+              {lead}
+            </p>
+          ) : null}
         </header>
 
         <ul className="grid grid-cols-1 gap-12 min-[720px]:grid-cols-3 min-[720px]:gap-6">

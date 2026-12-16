@@ -45,7 +45,7 @@ export interface EventRecord {
   imageCaption?: string;
   /** Photographer's name, shown with the photo. */
   imageCredit?: string;
-  /** Detail page, information page or photo album. Leave out if there is no real page yet. */
+  /** A PINUS page about the event (details or registration info). Leave out if there is none. */
   href?: string;
   /** Registration form. The "Sign up" button only shows while sign-up is open. */
   signup?: {
@@ -71,19 +71,16 @@ export const EVENTS_SECTION = {
 /** The homepage shows at most this many event cards (the design allows 3 or 6). */
 export const MAX_EVENT_CARDS = 6;
 
-/** PINUS community photo album, maintained by Hans J. Himawan. */
-const ALBUM_URL = "https://hanshimawan26.github.io/pinus-album/albums";
-
 /**
- * Dated events (newest first) come from the PINUS photo album: names, dates,
- * places, links and photos. Photos are each album's cover image (1200px
- * version), saved in public/events/, used with the album owner's permission.
+ * Names, dates, places and photos of dated events (newest first) come from the
+ * PINUS photo album by Hans J. Himawan. Photos are each album's cover image
+ * (1200px version), saved in public/events/, used with his permission.
  */
 export const FEATURED_EVENTS: readonly EventRecord[] = [
   {
     slug: "pinus-halloween-2026",
     title: "Pinus Halloween: Sugar and Screams",
-    // A community social night, so Welfare and community. CHECK at review.
+    // A community social night, so Welfare and community.
     category: "welfare",
     description: "A Halloween costume party at Yusof Ishak House.",
     when: "1 November 2026",
@@ -92,7 +89,6 @@ export const FEATURED_EVENTS: readonly EventRecord[] = [
     imageAlt:
       "Four members dressed as Ninja Turtles in green costumes at Pinus Halloween",
     imageCredit: "Hans J. Himawan",
-    href: `${ALBUM_URL}/halloween/`,
   },
   {
     slug: "acai-workshop-2026",
@@ -105,13 +101,11 @@ export const FEATURED_EVENTS: readonly EventRecord[] = [
     image: "/events/acai-workshop-2026.webp",
     imageAlt: "Members serving themselves at the acai workshop table at ERC, UTown",
     imageCredit: "Hans J. Himawan",
-    href: `${ALBUM_URL}/acai-workshop/`,
   },
   {
     slug: "agusnus-2026",
     title: "AGUSNUS",
     // A national and cultural celebration, so Culture and stories.
-    // CHECK at review: the design guide's example used Welfare.
     category: "culture",
     description: "Indonesia's Independence Day celebration at UTown Green.",
     when: "22 August 2026",
@@ -119,13 +113,11 @@ export const FEATURED_EVENTS: readonly EventRecord[] = [
     image: "/events/agusnus-2026.webp",
     imageAlt: "A member jumping in a sack race at AGUSNUS on UTown Green",
     imageCredit: "Rayhan Adi Satrio",
-    href: `${ALBUM_URL}/agusnus/`,
   },
   {
     slug: "pinus-orientation-2026",
     title: "Pinus Orientation",
-    // Welcomes new students, so Open days and outreach. CHECK at review.
-    // CHECK: description wording.
+    // Welcomes new students, so Open days and outreach.
     category: "open-day",
     description: "Four days welcoming new students to NUS and PINUS.",
     when: "3 to 6 August 2026",
@@ -134,31 +126,26 @@ export const FEATURED_EVENTS: readonly EventRecord[] = [
     imageAlt:
       "Pinus Orientation participants in purple shirts in a group photo in a lecture theatre",
     imageCredit: "Rayhan Adi Satrio",
-    href: `${ALBUM_URL}/pinus-ori/`,
   },
   // Yearly events without a confirmed next date. Add `date` once it is set.
   {
     slug: "bukber-pinus",
     title: "BukBer PINUS",
     category: "welfare",
-    // CHECK: description wording.
     description: "Members break the fast together during Ramadan.",
     when: "During Ramadan",
     imageAlt: "Members sharing an iftar meal at BukBer PINUS",
     imageCaption: "Photo: BukBer PINUS dinner",
-    // CHECK: link, if any.
   },
   {
     slug: "pinus-open-day",
     title: "PINUS Open Day",
     category: "open-day",
-    // CHECK: description wording and timing.
     description:
       "Prospective students learn about studying and living at NUS.",
     when: "Yearly",
     imageAlt: "Prospective students talking with PINUS members at Open Day",
     imageCaption: "Photo: PINUS Open Day",
-    // CHECK: link, if any.
   },
 ];
 
