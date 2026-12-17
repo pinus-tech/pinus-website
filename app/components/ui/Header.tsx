@@ -48,8 +48,8 @@ const Header = () => {
 
   return (
     <>
-      <header className="fixed top-0 left-0 w-full bg-white shadow-md z-50">
-        <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-3">
+      <header className="fixed top-0 left-0 w-full z-50 bg-transparent">
+        <div className="mx-auto mt-0 flex w-full items-center justify-between gap-4 bg-white px-4 py-2 shadow-md sm:px-6 lg:mt-6 lg:w-[80%] lg:max-w-[1500px] lg:rounded lg:px-4 lg:py-2">
           <div className="flex min-w-0 shrink-0 items-center">
             <Link href="/">
               <div className="flex items-center">
@@ -70,13 +70,13 @@ const Header = () => {
           <nav className="hidden lg:flex flex-1 items-center justify-center gap-1 xl:gap-2 min-w-0">
             <Link
               href="/committee"
-              className="shrink-0 whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-blue-main"
+              className="shrink-0 whitespace-nowrap rounded-md px-3 py-2 text-[15px] font-medium text-[#292F50] hover:text-red-600 transition-colors"
             >
               Committee
             </Link>
             <Link
               href="/events"
-              className="shrink-0 whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-blue-main"
+              className="shrink-0 whitespace-nowrap rounded-md px-3 py-2 text-[15px] font-medium text-[#292F50] hover:text-red-600 transition-colors"
             >
               Events
             </Link>
@@ -84,7 +84,7 @@ const Header = () => {
             <NavDropdown label="Participate" items={PARTICIPATE_ITEMS} />
             <Link
               href="/contact-us"
-              className="shrink-0 whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-blue-main"
+              className="shrink-0 whitespace-nowrap rounded-md px-3 py-2 text-[15px] font-medium text-[#292F50] hover:text-red-600 transition-colors"
             >
               Contact
             </Link>
@@ -128,15 +128,21 @@ const Header = () => {
                 </Button>
               </div>
             ) : (
-              <div className="flex items-center gap-2">
-                <Link href={loginHref}>
-                  <Button variant="blue" size="sm">
-                    Sign In
-                  </Button>
+              <div className="flex shrink-0 items-center gap-5">
+                <Link
+                  href={loginHref}
+                  className="text-sm font-bold tracking-wider text-[#292F50] hover:text-red-600 transition-colors"
+                >
+                  SIGN IN
                 </Link>
+
                 <Link href="/register">
-                  <Button variant="blue" outline size="sm">
-                    Register
+                  <Button
+                    variant="red"
+                    size="lg"
+                    className="rounded px-6 py-3 text-sm font-bold tracking-wide"
+                  >
+                    JOIN PINUS
                   </Button>
                 </Link>
               </div>
@@ -285,7 +291,7 @@ const Header = () => {
           </div>
         </div>
       </header>
-      <div className="h-16" />
+      <div className="h-[73px] lg:h-[128px]" />
     </>
   );
 };
