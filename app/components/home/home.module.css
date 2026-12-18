@@ -34,8 +34,8 @@
 .scrollLink:hover .scrollChevron { animation-duration: 1.1s; }
 @keyframes scrollPromptIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes scrollChevronBob { 0%, 100% { transform: translateY(0); opacity: .75; } 50% { transform: translateY(6px); opacity: 1; } }
-.introduction { padding-block: 96px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: center; scroll-margin-top: 4rem; }
-.aboutMedia { position: relative; aspect-ratio: 3 / 2; border-radius: 12px; overflow: hidden; background: var(--media-bg, #e5e5e5); box-shadow: 0 12px 32px rgba(13, 18, 48, .1); }
+.introduction { padding-block: 96px; display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 56px; align-items: center; scroll-margin-top: 4rem; }
+.aboutMedia { position: relative; width: 100%; aspect-ratio: 3 / 2; border-radius: 12px; overflow: hidden; background: var(--media-bg, #e5e5e5); box-shadow: 0 12px 32px rgba(13, 18, 48, .1); }
 .aboutImage { object-fit: cover; object-position: center; }
 .aboutContent { display: flex; flex-direction: column; gap: 18px; }
 .aboutContent .bodyLead { margin: 0; color: #404040; }
@@ -56,13 +56,21 @@
 .emblem { position: relative; aspect-ratio: 1; color: var(--ink-heading, #232e6e); }
 .emblem svg { width: 100%; height: 100%; }
 .emblemLogo { position: absolute; width: 46%; height: 46%; inset: 27%; object-fit: contain; }
-.missionSection { padding-block: 0 96px; }
-.vision { padding-block: 48px; border-top: 1px solid var(--line, #e5e5e5); border-bottom: 1px solid var(--line, #e5e5e5); display: grid; grid-template-columns: 1fr 2fr; gap: 48px; }
-.visionText { margin: 0; font-size: 24px; line-height: 1.5; font-weight: 500; color: var(--ink-heading, #232e6e); max-width: 65ch; }
-.missionIntro { margin: 64px 0 40px; }
-.missionGrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; padding: 0; margin: 0; list-style: none; }
+.missionSection { padding-block: 80px 96px; background: #f7f8fc; scroll-margin-top: 4rem; }
+.vision { padding-bottom: 48px; border-bottom: 1px solid rgba(35, 46, 110, .1); text-align: center; }
+.visionText { margin: 16px auto 0; font-size: 18px; line-height: 30px; font-weight: 400; color: #404040; max-width: 68ch; }
+.sectionLabel { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--eyebrow, #ac2a25); }
+.missionIntro { margin: 48px auto 36px; max-width: 720px; text-align: center; }
+.missionIntro .lead { margin-top: 12px; }
+.missionGrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; padding: 0; margin: 0; list-style: none; }
 .missionGrid li { grid-column: span 2; min-width: 0; }
 .missionGrid li:nth-child(n+4) { grid-column: span 3; }
+.missionCard { height: 100%; padding: 28px; border: 1px solid rgba(35, 46, 110, .08); border-radius: 12px; background: var(--surface, #fff); box-shadow: 0 2px 10px rgba(13, 18, 48, .04); display: flex; flex-direction: column; gap: 20px; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.missionCard:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(13, 18, 48, .08); border-color: rgba(35, 46, 110, .16); }
+.missionIcon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; background: #eef1fa; color: var(--ink-heading, #232e6e); flex-shrink: 0; transition: background .2s ease, color .2s ease; }
+.missionCard:hover .missionIcon { background: #faf2d6; color: #9a7209; }
+.missionCard h3 { font-size: 19px; line-height: 26px; color: var(--ink-heading, #232e6e); margin: 0 0 10px; font-weight: 700; letter-spacing: -.01em; }
+.missionCard p { font-size: 15.5px; line-height: 25px; margin: 0; color: var(--ink-muted, #525252); }
 .storyStep { height: 100%; padding: 28px; border: 1px solid var(--line, #e5e5e5); border-radius: var(--radius-card, 4px); background: var(--surface, #fff); }
 .stepNumber { display: block; font-size: 40px; line-height: 1; font-weight: 600; color: var(--eyebrow, #ac2a25); margin-bottom: 28px; font-variant-numeric: tabular-nums; }
 .storyStep h3 { font-size: 20px; line-height: 28px; color: var(--ink-heading, #232e6e); margin: 0 0 12px; font-weight: 600; }
@@ -108,14 +116,15 @@
   .introduction { padding-block: 64px; grid-template-columns: 1fr; gap: 24px; }
   .heading { font-size: 30px; line-height: 38px; }
   .display { font-size: 38px; line-height: 44px; }
-  .vision { grid-template-columns: 1fr; gap: 8px; padding-block: 32px; }
-  .visionText { font-size: 20px; line-height: 32px; }
-  .missionSection { padding-bottom: 64px; }
-  .missionIntro { margin-block: 48px 32px; }
+  .vision { padding-bottom: 32px; }
+  .visionText { font-size: 16px; line-height: 26px; }
+  .missionSection { padding-block: 64px; }
+  .missionIntro { margin-block: 36px 28px; }
   .missionGrid { grid-template-columns: 1fr; gap: 16px; }
+  .missionCard { padding: 22px; gap: 16px; }
   .storyStep { padding: 24px; display: grid; grid-template-columns: 44px 1fr; gap: 20px; }
   .stepNumber { font-size: 30px; margin: 0; }
   .gallerySection { padding-block: 64px; }
   .galleryGrid { grid-template-columns: 1fr; margin-top: 32px; gap: 32px; }
 }
-@media (prefers-reduced-motion: reduce) { .heroButton, .heroSecondary, .scrollLink, .scrollChevron { animation: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .heroButton, .heroSecondary, .scrollLink, .scrollChevron, .missionCard, .missionIcon { animation: none; transition: none; } }

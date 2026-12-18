@@ -33,7 +33,7 @@ export default function IntroductionSection() {
           src={introduction.aboutImage}
           alt={introduction.aboutImageAlt}
           fill
-          sizes="(max-width: 959px) calc(100vw - 32px), (max-width: 1264px) calc((100vw - 120px) / 2), 572px"
+          sizes="(max-width: 959px) calc(100vw - 32px), 460px"
           className={styles.aboutImage}
         />
       </div>
