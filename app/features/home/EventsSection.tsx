@@ -11,10 +11,7 @@ import {
   todayInSingapore,
   type EventRecord,
 } from "@/lib/content/events";
-import { SOCIAL_LINKS } from "@/lib/config/site";
 import "@/app/components/unity/unity-tokens.css";
-
-const instagram = SOCIAL_LINKS.find((link) => link.label === "Instagram");
 
 /**
  * Homepage Events section (PINUS Unity landing page, section 4).
@@ -80,21 +77,19 @@ export default function EventsSection({
             {upcoming.length === 0 ? (
               <p className="mb-8 border-l-2 border-[var(--brand-yellow)] pl-4 text-base leading-[26px] text-[var(--ink-muted)]">
                 {EVENTS_SECTION.noUpcoming}{" "}
-                {instagram ? (
-                  <a
-                    href={instagram.href}
-                    rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1 rounded-[2px] font-semibold text-[var(--link)] underline underline-offset-4 hover:text-[var(--link-hover)] ${focusRing}`}
-                  >
-                    {EVENTS_SECTION.followLabel}
-                    <ArrowUpRight
-                      size={16}
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                    />
-                    <span className="sr-only"> (opens Instagram)</span>
-                  </a>
-                ) : null}
+                <a
+                  href={EVENTS_SECTION.followHref}
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-1 rounded-[2px] font-semibold text-[var(--link)] underline underline-offset-4 hover:text-[var(--link-hover)] ${focusRing}`}
+                >
+                  {EVENTS_SECTION.followLabel}
+                  <ArrowUpRight
+                    size={16}
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                  <span className="sr-only"> (opens Instagram)</span>
+                </a>
               </p>
             ) : null}
 

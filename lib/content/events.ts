@@ -64,6 +64,7 @@ export const EVENTS_SECTION = {
   /** Shown when no featured event has a confirmed future date. */
   noUpcoming: "No upcoming events are scheduled right now.",
   followLabel: "Follow PINUS on Instagram for new dates",
+  followHref: "https://www.instagram.com/pinusonline",
   /** Shown if the featured list is ever empty. */
   empty: "Events will appear here once they are announced.",
 } as const;
