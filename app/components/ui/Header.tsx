@@ -140,7 +140,7 @@ const Header = () => {
                   <Button
                     variant="red"
                     size="lg"
-                    className="rounded px-6 py-3 text-sm font-bold tracking-wide"
+                    className="rounded px-4 py-3 text-sm font-bold tracking-wide"
                   >
                     JOIN PINUS
                   </Button>
