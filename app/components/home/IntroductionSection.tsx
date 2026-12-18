@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { introduction } from "@/lib/content/homepage";
-import { Emblem, SectionHeading } from "./UnityPrimitives";
 import styles from "./home.module.css";
 
 export default function IntroductionSection() {
@@ -29,9 +28,23 @@ export default function IntroductionSection() {
       </div>
     </div>
     <div id="introduction" className={`${styles.container} ${styles.introduction} ${styles.sectionAnchor}`}>
-      <SectionHeading eyebrow="About PINUS" title="About PINUS" />
-      <div><p className={styles.bodyLead}>{introduction.description}</p><a href="#mission" className={styles.textLink}>What we do <span aria-hidden="true">↓</span></a></div>
-      <Emblem size={180} />
+      <div className={styles.aboutMedia}>
+        <Image
+          src={introduction.aboutImage}
+          alt={introduction.aboutImageAlt}
+          fill
+          sizes="(max-width: 959px) calc(100vw - 32px), (max-width: 1264px) calc((100vw - 120px) / 2), 572px"
+          className={styles.aboutImage}
+        />
+      </div>
+      <div className={styles.aboutContent}>
+        <h2 className={styles.heading}>About PINUS</h2>
+        <p className={styles.bodyLead}>{introduction.description}</p>
+        <div className={styles.aboutLinks}>
+          <a href="#mission" className={styles.aboutPrimaryLink}>What we do <span aria-hidden="true">↓</span></a>
+          <Link href="/committee" className={styles.aboutSecondaryLink}>Meet the committee <span aria-hidden="true">→</span></Link>
+        </div>
+      </div>
     </div>
   </section>;
 }
