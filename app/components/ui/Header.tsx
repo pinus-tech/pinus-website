@@ -274,15 +274,15 @@ const Header = () => {
                   </Button>
                 </div>
               ) : (
-                <div className="space-y-3">
+                <div className="flex flex-col gap-2">
                   <Link href={loginHref} onClick={toggleMenu}>
-                    <Button variant="blue" className="w-full">
-                      Sign In
+                    <Button variant="red" outline className="w-full">
+                      SIGN IN
                     </Button>
                   </Link>
                   <Link href="/register" onClick={toggleMenu}>
-                    <Button variant="blue" outline className="w-full">
-                      Register
+                    <Button variant="red" className="w-full">
+                      JOIN PINUS
                     </Button>
                   </Link>
                 </div>
