@@ -48,8 +48,8 @@ const Header = () => {
 
   return (
     <>
-      <header className="fixed top-0 left-0 w-full bg-white shadow-md z-50">
-        <div className="flex min-h-16 items-center justify-between gap-4 px-4 sm:px-6 py-3">
+      <header className="fixed top-0 left-0 w-full z-50 bg-transparent">
+        <div className="relative z-50 mx-auto mt-0 flex h-14 w-full items-center justify-between gap-4 bg-white px-4 py-2 shadow-md sm:px-6 lg:mt-6 lg:h-auto lg:w-[80%] lg:max-w-[1500px] lg:rounded lg:px-4 lg:py-2">
           <div className="flex min-w-0 shrink-0 items-center">
             <Link href="/">
               <div className="flex items-center">
@@ -178,12 +178,11 @@ const Header = () => {
         </div>
 
         <div
-          className={`lg:hidden fixed inset-0 bg-white z-40 transform transition-transform duration-300 ease-in-out ${
+          className={`lg:hidden fixed inset-x-0 bottom-0 top-14 bg-white z-40 transform transition-transform duration-300 ease-in-out ${
             menuOpen ? "translate-x-0" : "translate-x-full"
           }`}
-          style={{ top: "73px" }}
         >
-          <div className="flex h-[calc(100vh-73px)] flex-col justify-between overflow-y-auto p-6">
+          <div className="flex h-full flex-col justify-between overflow-y-auto p-6">
             <nav className="flex flex-col gap-6">
               <Link
                 href="/committee"
@@ -291,7 +290,7 @@ const Header = () => {
           </div>
         </div>
       </header>
-      <div className="h-[73px] lg:h-[128px]" />
+      {pathname !== "/" && <div className="h-14 lg:h-[128px]" />}
     </>
   );
 };
