@@ -73,7 +73,6 @@ export function EventCard({
   date,
   image,
   imageAlt,
-  imageCaption,
   imageCredit,
   href,
   cta,
@@ -112,7 +111,7 @@ export function EventCard({
             ) : null}
           </>
         ) : (
-          <PhotoPlaceholder caption={imageCaption} seed={seed} />
+          <PhotoPlaceholder seed={seed} />
         )}
       </div>
 

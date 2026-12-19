@@ -9,38 +9,46 @@ import "./unity-tokens.css";
  * The whole placeholder is hidden from screen readers: there is no photo to
  * describe, and the caption is a note for the team, not content.
  */
+const VARIANTS = [
+  // Off-center top-right (red left arc, navy bottom arc)
+  { tx: 248, ty: 38, rotate: -48 },
+  // Off-center bottom-left (red top arc, yellow right arc, navy peeking left)
+  { tx: 82, ty: 138, rotate: 18 },
+  // Off-center bottom-right (navy top arc, yellow left arc, red peeking right)
+  { tx: 236, ty: 174, rotate: 138 },
+] as const;
+
 export function PhotoPlaceholder({
   caption,
   seed = 0,
 }: {
   caption?: string;
-  /** Rotates the pattern so neighbouring cards look different. */
+  /** Selects an off-center crop so neighbouring cards look different. */
   seed?: number;
 }) {
-  const rotation = [0, 120, 240][seed % 3];
+  const { tx, ty, rotate } = VARIANTS[seed % VARIANTS.length];
   return (
     <div
       aria-hidden="true"
       className="absolute inset-0 overflow-hidden bg-[var(--media-bg)]"
     >
       <svg
-        viewBox="0 0 200 200"
+        viewBox="0 0 320 200"
         preserveAspectRatio="xMidYMid slice"
         className="h-full w-full"
       >
-        <g
-          transform={`rotate(${rotation} 100 100)`}
-          fill="none"
-          strokeWidth="16"
-        >
-          {/* Three arcs in the logo colours, with gaps between them. */}
-          <path d="M100 30 A70 70 0 0 1 166 76" stroke="var(--brand-red)" />
-          <path d="M162 132 A70 70 0 0 1 60 157" stroke="var(--brand-blue)" />
-          <path d="M42 140 A70 70 0 0 1 64 40" stroke="var(--brand-yellow)" />
-        </g>
-        <g transform={`rotate(${rotation} 100 100)`} fill="var(--media-dot)">
-          <circle cx="166" cy="76" r="13" />
-          <circle cx="42" cy="140" r="13" />
+        <g transform={`translate(${tx} ${ty}) rotate(${rotate})`}>
+          <g fill="none" strokeWidth="22">
+            {/* Three arcs in the logo colours, with gaps between them. */}
+            <path d="M -73.5 -61.7 A 96 96 0 0 1 77.7 -56.4" stroke="var(--brand-red)" />
+            <path d="M 90.2 -32.8 A 96 96 0 0 1 10.0 95.5" stroke="var(--brand-yellow)" />
+            <path d="M -16.7 94.5 A 96 96 0 0 1 -87.7 -39.0" stroke="var(--brand-blue)" />
+          </g>
+          <g fill="var(--media-dot)">
+            <circle cx="-55.1" cy="-78.6" r="18" />
+            <circle cx="83.1" cy="48.0" r="18" />
+            <circle cx="-67.9" cy="67.9" r="18" />
+          </g>
         </g>
       </svg>
       {caption ? (

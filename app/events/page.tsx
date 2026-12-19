@@ -7,17 +7,10 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { TitleHeader } from "../components/ui/title";
 import { Button } from "../components/ui/button";
 import { BlurFade } from "../components/ui/blur-fade";
-import {
-  Card,
-  CardImage,
-  CardHeader,
-  CardTitle,
-  CardContent,
-  CardFooter,
-  CardBadge,
-} from "../components/ui/card";
+import { EventCard } from "../components/unity/EventCard";
+import type { Tone } from "@/lib/content/events";
 import { Skeleton } from "../components/ui/skeleton";
-import Image from 'next/image'
+import Image from "next/image";
 
 interface PINUSEvent {
   title: string;
@@ -25,6 +18,16 @@ interface PINUSEvent {
   thumbnail?: string; // Thumbnail is optional
   subcom: string;
 }
+
+const SUBCOM_TONES: Record<string, Tone> = {
+  Welfare: "red",
+  Tech: "blue",
+  PPD: "blue",
+  "Core Exco": "blue",
+  Ambassador: "yellow",
+  "Creative Marketing": "yellow",
+  Press: "neutral",
+};
 
 const BLUR_FADE_DELAY = 0.04;
 const categories = [
@@ -134,19 +137,21 @@ function EventsContent() {
       {/* Event Cards */}
       {loading ? (
         <div className="w-full">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8 px-4 sm:px-0 justify-items-center">
+          <div className="grid grid-cols-1 gap-6 min-[720px]:grid-cols-2 lg:grid-cols-3">
             {[...Array(6)].map((_, index) => (
               <BlurFade
                 delay={BLUR_FADE_DELAY * (index + 1.5)}
                 key={index}
-                className="flex flex-col h-full max-w-xs w-full"
+                className="flex h-full w-full flex-col overflow-hidden rounded-[var(--radius-card,4px)] border border-[#e5e5e5] bg-white"
                 inView
               >
-                <Skeleton className="rounded-xl h-48 w-full" />
-                <Skeleton className="mt-4 h-6 w-3/4" />
-                <Skeleton className="mt-2 h-4 w-full" />
-                <Skeleton className="mt-2 h-4 w-2/3" />
-                <Skeleton className="mt-4 h-6 w-1/4" />
+                <Skeleton className="aspect-[16/10] w-full rounded-none" />
+                <div className="p-6">
+                  <Skeleton className="h-5 w-20" />
+                  <Skeleton className="mt-4 h-6 w-3/4" />
+                  <Skeleton className="mt-2 h-4 w-full" />
+                  <Skeleton className="mt-2 h-4 w-2/3" />
+                </div>
               </BlurFade>
             ))}
           </div>
@@ -157,37 +162,39 @@ function EventsContent() {
           <div className="text-center text-gray-500">No events found.</div>
         </BlurFade>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8 px-4 sm:px-0 justify-items-center">
-          {events.map((event, index) => (
-            <BlurFade
-              delay={BLUR_FADE_DELAY * (index + 1.5)}
-              inView
-              key={index}
-            >
-              <Card className="flex flex-col h-full max-w-xs w-full">
-                <CardImage
-                  src={
-                    event.thumbnail && event.thumbnail !== "No Image"
-                      ? event.thumbnail
-                      : "/test_img2.png"
-                  }
-                  alt={`Image for ${event.title}`}
-                  className="rounded-xl h-48 object-cover"
-                  width={1000}
-                  height={1000}
+        <div className="grid grid-cols-1 gap-6 min-[720px]:grid-cols-2 lg:grid-cols-3">
+          {events.map((event, index) => {
+            const hasImage = Boolean(
+              event.thumbnail && event.thumbnail !== "No Image"
+            );
+            const category =
+              event.subcom && event.subcom !== "No Subcom"
+                ? event.subcom
+                : undefined;
+            const description =
+              event.description && event.description !== "No Description"
+                ? event.description
+                : undefined;
+
+            return (
+              <BlurFade
+                delay={BLUR_FADE_DELAY * (index + 1.5)}
+                inView
+                key={`${event.title}-${index}`}
+                className="h-full"
+              >
+                <EventCard
+                  title={event.title}
+                  description={description}
+                  category={category}
+                  tone={category ? SUBCOM_TONES[category] ?? "neutral" : "neutral"}
+                  image={hasImage ? event.thumbnail : undefined}
+                  imageAlt={event.title}
+                  seed={index}
                 />
-                <CardHeader>
-                  <CardTitle>{event.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <p>{event.description}</p>
-                </CardContent>
-                <CardFooter>
-                  <CardBadge>{event.subcom}</CardBadge>
-                </CardFooter>
-              </Card>
-            </BlurFade>
-          ))}
+              </BlurFade>
+            );
+          })}
         </div>
       )}
     </>
@@ -207,7 +214,7 @@ export default function Events() {
         />
       </div> 
 
-      <div className="px-8 justify-center py-4 md:py-10">
+      <div className="w-full max-w-[1200px] px-4 py-4 md:px-8 md:py-10">
         <BlurFade key="header" delay={BLUR_FADE_DELAY} inView>
           <TitleHeader text="Events" color="blue" />
         </BlurFade>

@@ -71,7 +71,7 @@ export function OrganisationCard({
   return (
     <article className="flex min-w-0 flex-col">
       <div
-        className="relative w-full overflow-hidden rounded-[var(--radius-media)] bg-[var(--media-bg)]"
+        className="relative w-full overflow-hidden rounded-t-full bg-[var(--media-bg)]"
         style={{ aspectRatio: ratio }}
       >
         {image ? (

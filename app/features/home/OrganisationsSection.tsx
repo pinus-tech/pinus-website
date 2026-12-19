@@ -13,7 +13,7 @@ import "@/app/components/unity/unity-tokens.css";
  * (Person 2) lands; then replace the <header> with SectionHeading.
  */
 export default function OrganisationsSection() {
-  const { eyebrow, title, lead } = ORGANISATIONS_SECTION;
+  const { title, lead } = ORGANISATIONS_SECTION;
   return (
     <section
       id="organisations"
@@ -21,13 +21,10 @@ export default function OrganisationsSection() {
       className="bg-[var(--bg)] py-16 md:py-24"
     >
       <div className="mx-auto w-full max-w-[1200px] px-4 md:px-8">
-        <header className="mb-12 max-w-[720px]">
-          <p className="flex items-center gap-3 text-[13px] font-bold uppercase leading-4 tracking-[0.2em] text-[var(--eyebrow)] before:h-0.5 before:w-7 before:shrink-0 before:bg-[var(--brand-yellow)] before:content-['']">
-            {eyebrow}
-          </p>
+        <header className="mx-auto mb-12 max-w-[720px] text-center">
           <h2
             id="organisations-title"
-            className="mt-4 text-[30px] font-bold leading-[38px] tracking-[-0.02em] text-[var(--ink-heading)] md:text-[40px] md:leading-[48px]"
+            className="text-[30px] font-bold leading-[38px] tracking-[-0.02em] text-[var(--ink-heading)] md:text-[40px] md:leading-[48px]"
           >
             {title}
           </h2>

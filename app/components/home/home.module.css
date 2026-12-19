@@ -37,6 +37,7 @@
 .introduction { padding-block: 120px 96px; display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 56px; align-items: center; scroll-margin-top: 0; }
 .aboutMedia { position: relative; width: 100%; aspect-ratio: 3 / 2; border-radius: 12px; overflow: hidden; background: var(--media-bg, #e5e5e5); box-shadow: 0 12px 32px rgba(13, 18, 48, .1); }
 .aboutImage { object-fit: cover; object-position: center; }
+.photoCredit { position: absolute; bottom: 8px; right: 8px; border-radius: var(--radius-badge, 2px); background: rgba(0, 0, 0, .6); padding: 2px 6px; font-size: 11px; line-height: 16px; color: #fff; }
 .aboutContent { display: flex; flex-direction: column; gap: 18px; }
 .aboutContent .bodyLead { margin: 0; color: #404040; }
 .aboutLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding-top: 6px; }

@@ -7,6 +7,7 @@ export const introduction = {
   imagePosition: "center",
   aboutImage: "/about-us.jpg",
   aboutImageAlt: "PINUS members gathered together at the beach",
+  aboutImageCredit: "Rayhan Adi Satrio",
 };
 
 export const vision = "To become an organization that aims to foster a sense of family and the spirit of mutual cooperation, as well as to provide a platform for Indonesian students at NUS to develop their potential, so they can contribute to both Indonesia and Singapore.";
