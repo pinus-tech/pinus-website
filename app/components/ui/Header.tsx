@@ -70,13 +70,13 @@ const Header = () => {
           <nav className="hidden lg:flex flex-1 items-center justify-center gap-1 xl:gap-2 min-w-0">
             <Link
               href="/committee"
-              className="shrink-0 whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-blue-main"
+              className="shrink-0 whitespace-nowrap rounded-md px-3 py-2 text-[15px] font-medium text-[#292F50] hover:text-red-600 transition-colors"
             >
               Committee
             </Link>
             <Link
               href="/events"
-              className="shrink-0 whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-blue-main"
+              className="shrink-0 whitespace-nowrap rounded-md px-3 py-2 text-[15px] font-medium text-[#292F50] hover:text-red-600 transition-colors"
             >
               Events
             </Link>
@@ -84,7 +84,7 @@ const Header = () => {
             <NavDropdown label="Participate" items={PARTICIPATE_ITEMS} />
             <Link
               href="/contact-us"
-              className="shrink-0 whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-blue-main"
+              className="shrink-0 whitespace-nowrap rounded-md px-3 py-2 text-[15px] font-medium text-[#292F50] hover:text-red-600 transition-colors"
             >
               Contact
             </Link>
@@ -128,15 +128,21 @@ const Header = () => {
                 </Button>
               </div>
             ) : (
-              <div className="flex items-center gap-2">
-                <Link href={loginHref}>
-                  <Button variant="blue" size="sm">
-                    Sign In
-                  </Button>
+              <div className="flex shrink-0 items-center gap-5">
+                <Link
+                  href={loginHref}
+                  className="text-sm font-bold tracking-wider text-[#292F50] hover:text-red-600 transition-colors"
+                >
+                  SIGN IN
                 </Link>
+
                 <Link href="/register">
-                  <Button variant="blue" outline size="sm">
-                    Register
+                  <Button
+                    variant="red"
+                    size="lg"
+                    className="rounded px-4 py-3 text-sm font-bold tracking-wide"
+                  >
+                    JOIN PINUS
                   </Button>
                 </Link>
               </div>
@@ -268,15 +274,15 @@ const Header = () => {
                   </Button>
                 </div>
               ) : (
-                <div className="space-y-3">
+                <div className="flex flex-col gap-2">
                   <Link href={loginHref} onClick={toggleMenu}>
-                    <Button variant="blue" className="w-full">
-                      Sign In
+                    <Button variant="red" outline className="w-full">
+                      SIGN IN
                     </Button>
                   </Link>
                   <Link href="/register" onClick={toggleMenu}>
-                    <Button variant="blue" outline className="w-full">
-                      Register
+                    <Button variant="red" className="w-full">
+                      JOIN PINUS
                     </Button>
                   </Link>
                 </div>
@@ -285,7 +291,7 @@ const Header = () => {
           </div>
         </div>
       </header>
-      <div className="h-16" />
+      <div className="h-[73px] lg:h-[128px]" />
     </>
   );
 };
