@@ -1,8 +1,9 @@
-import type { FilterQuery } from "mongoose";
+import type { QueryFilter } from "mongoose";
 import { NextRequest, NextResponse } from "next/server";
 import dbConnect from "@/lib/mongodb";
 import Item, {
   type IItem,
+  type MarketplaceCategory,
   MARKETPLACE_IMAGE_DISPLAY_MODES,
 } from "@/lib/models/Item";
 import { toMarketplaceSellerPayload } from "@/lib/marketplace-seller";
@@ -41,7 +42,7 @@ export async function GET(req: NextRequest) {
     const conditionParam = searchParams.get("condition");
     const sortParam = searchParams.get("sort") ?? "newest";
 
-    const query: FilterQuery<IItem> = {};
+    const query: QueryFilter<IItem> = {};
 
     if (seller) {
       query.seller = seller;
@@ -64,7 +65,7 @@ export async function GET(req: NextRequest) {
     }
 
     if (category && category !== "all") {
-      query.category = category;
+      query.category = category as MarketplaceCategory;
     }
 
     if (
