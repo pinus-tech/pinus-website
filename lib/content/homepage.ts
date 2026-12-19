@@ -3,8 +3,10 @@ export const introduction = {
   title: "The Indonesian student community at NUS",
   lead: "Meet people, share our culture, and find your place at NUS.",
   description: "Perhimpunan Indonesia at NUS (PINUS) brings Indonesian students together through social, cultural and educational activities. We help members adapt to life in Singapore, develop their talents and leadership skills, and build friendships across the NUS community.",
-  image: "/hero-main.png",
+  image: "/hero-main-new.png",
   imagePosition: "center",
+  aboutImage: "/about-us.jpg",
+  aboutImageAlt: "PINUS members gathered together at the beach",
 };
 
 export const vision = "To become an organization that aims to foster a sense of family and the spirit of mutual cooperation, as well as to provide a platform for Indonesian students at NUS to develop their potential, so they can contribute to both Indonesia and Singapore.";

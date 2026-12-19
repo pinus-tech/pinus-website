@@ -49,7 +49,7 @@ const Header = () => {
   return (
     <>
       <header className="fixed top-0 left-0 w-full bg-white shadow-md z-50">
-        <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-3">
+        <div className="flex min-h-16 items-center justify-between gap-4 px-4 sm:px-6 py-3">
           <div className="flex min-w-0 shrink-0 items-center">
             <Link href="/">
               <div className="flex items-center">
