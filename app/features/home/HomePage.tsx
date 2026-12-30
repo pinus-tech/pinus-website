@@ -103,7 +103,7 @@ export default function HomePage() {
         </div>
         <div className={homeStyles.aboutImage}>
           <Image
-            src="/home/about-community.png"
+            src="/hero-guides.jpeg"
             alt="PINUS members gathered for a community group photo"
             fill
             sizes="(max-width: 900px) calc(100vw - 40px), (max-width: 1440px) 46vw, 654px"
