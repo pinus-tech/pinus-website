@@ -1,9 +1,9 @@
-// Shared Tailwind recipes keep the landing-page markup readable.
+// Shared Tailwind recipes. Colour values live in globals.css as PINUS Unity tokens.
 // Responsive overrides follow the original inclusive Figma breakpoints.
 export const homeStyles = {
   "page": [
-    "[--home-blue:#232e6e] [--home-red:#f7423b] [--home-red-ink:#ac2a25] [--home-yellow:#ebb727] text-[color:#000] bg-[color:#fff] pb-[77px]",
-    "[&_a:focus-visible]:[outline:3px_solid_var(--home-blue)] [&_a:focus-visible]:outline-offset-[5px]",
+    "text-pn-ink bg-pn-bg pb-[77px]",
+    "[&_a:focus-visible]:[outline:3px_solid_var(--pn-focus-ring)] [&_a:focus-visible]:outline-offset-[5px]",
     "[&_a_img]:shrink-0",
     "home-stack:pb-[64px]",
     "motion-reduce:[&_a]:transition-none",
@@ -14,11 +14,10 @@ export const homeStyles = {
     "home-stack:[width:calc(100%_-_40px)] home-stack:mt-[64px]",
   ].join(" "),
   "heading": [
-    "text-[color:var(--home-blue)] text-[length:clamp(36px,_3.89vw,_56px)] font-bold leading-[1.1072] tracking-[-0.025em]",
+    "text-pn-ink-heading text-[length:clamp(36px,_3.89vw,_56px)] font-bold leading-[1.1072] tracking-[-0.025em]",
   ].join(" "),
   "eyebrow": [
-    "home-eyebrow",
-    "text-[color:var(--home-red-ink)] text-[length:13px] font-bold leading-[20px] tracking-[0.1em] uppercase",
+    "text-pn-eyebrow text-[length:13px] font-bold leading-[20px] tracking-[0.1em] uppercase",
   ].join(" "),
   "hero": [
     "grid grid-cols-[minmax(0,_818fr)_minmax(0,_420fr)] items-center gap-[10px] max-w-[1248px] [width:calc(100%_-_192px)] pt-[64px] [margin-inline:auto]",
@@ -41,7 +40,7 @@ export const homeStyles = {
     "home-stack:max-w-[440px]",
   ].join(" "),
   "heroDescription": [
-    "max-w-[771px] text-[color:var(--home-red-ink)] text-[length:24px] leading-[30px]",
+    "max-w-[771px] text-pn-ink-muted text-[length:24px] leading-[30px]",
     "home-tablet:text-[length:20px] home-tablet:leading-[28px]",
     "home-stack:text-[length:18px] home-stack:leading-[28px]",
   ].join(" "),
@@ -55,17 +54,17 @@ export const homeStyles = {
     "home-phone:items-start home-phone:flex-col",
   ].join(" "),
   "button": [
-    "inline-flex items-center justify-center gap-[10px] [padding:8px_16px] [border:2px_solid_var(--home-red)] rounded-[4px] text-[length:24px] leading-[27px] [transition:background-color_150ms_ease]",
+    "inline-flex items-center justify-center gap-[10px] [padding:8px_16px] border-2 border-pn-ink-heading rounded-[4px] text-[length:24px] leading-[27px] [transition:background-color_150ms_ease]",
     "home-tablet:text-[length:18px]",
     "home-stack:text-[length:16px] home-stack:gap-[8px] home-stack:[padding:8px_12px]",
   ].join(" "),
   "buttonPrimary": [
-    "bg-[color:var(--home-red)] text-[color:#fff]",
-    "[&:hover]:bg-[color:#db302a] [&:hover]:[border-color:#db302a]",
+    "bg-pn-primary text-pn-on-primary border-pn-primary",
+    "hover:bg-pn-primary-hover hover:border-pn-primary-hover",
   ].join(" "),
   "buttonSecondary": [
-    "text-[color:var(--home-red)]",
-    "[&:hover]:bg-[color:#fee6e6]",
+    "text-pn-ink-heading",
+    "hover:bg-pn-hover-tint",
   ].join(" "),
   "about": [
     "max-w-[1274px] grid grid-cols-[minmax(0,_572fr)_minmax(0,_654fr)] gap-[48px] [align-items:start]",
@@ -89,9 +88,7 @@ export const homeStyles = {
     "object-cover",
   ].join(" "),
   "vision": [
-    "relative isolate overflow-hidden mt-[132px] min-h-[320px] grid place-items-center [padding:60px_24px] bg-[color:var(--home-blue)] text-[color:#fff]",
-    "[&_.home-eyebrow]:text-[color:var(--home-yellow)]",
-    "[&_h2]:text-[color:#fff]",
+    "relative isolate overflow-hidden mt-[132px] min-h-[320px] grid place-items-center [padding:60px_24px] bg-pn-bg-band text-pn-ink",
     "home-tablet:mt-[88px]",
     "home-stack:mt-[64px] home-stack:[padding:56px_24px]",
   ].join(" "),
@@ -130,16 +127,16 @@ export const homeStyles = {
     "home-phone:[padding:32px_24px]",
   ].join(" "),
   "missionRed": [
-    "bg-[color:#fee6e6] [--mission-ink:#ac2a25] [--mission-number:#f7423b]",
+    "bg-pn-tone-red-bg [--mission-ink:var(--pn-tone-red-ink)]",
   ].join(" "),
   "missionYellow": [
-    "bg-[color:#fcf3dc] [--mission-ink:#6f530d] [--mission-number:#ebb727]",
+    "bg-pn-tone-yellow-bg [--mission-ink:var(--pn-tone-yellow-ink)]",
   ].join(" "),
   "missionBlue": [
-    "bg-[color:#eff0f4] [--mission-ink:#232e6e] [--mission-number:#232e6e]",
+    "bg-pn-tone-blue-bg [--mission-ink:var(--pn-tone-blue-ink)]",
   ].join(" "),
   "missionNumber": [
-    "text-[color:var(--mission-number)] text-[length:40px] font-bold leading-[48px] tracking-[-0.02em]",
+    "text-[color:var(--mission-ink)] text-[length:40px] font-bold leading-[48px] tracking-[-0.02em]",
     "home-stack:text-[length:28px] home-stack:leading-[34px]",
   ].join(" "),
   "missionTitle": [
@@ -155,8 +152,8 @@ export const homeStyles = {
     "home-stack:ml-[0] home-stack:gap-[16px]",
   ].join(" "),
   "moreLink": [
-    "inline-flex items-center gap-[8px] text-[color:var(--home-blue)] text-[length:16px] leading-[26px] whitespace-nowrap",
-    "[&:hover]:underline",
+    "inline-flex items-center gap-[8px] text-pn-link text-[length:16px] leading-[26px] whitespace-nowrap",
+    "hover:underline hover:text-pn-link-hover",
     "home-stack:whitespace-normal home-stack:text-[length:14px]",
   ].join(" "),
   "eventGrid": [
@@ -183,7 +180,7 @@ export const homeStyles = {
     "absolute left-[0] top-[-31.11%] w-[112.7%] h-[145.79%] max-w-none",
   ].join(" "),
   "eventCaption": [
-    "absolute bottom-[18px] left-[17px] flex items-center gap-[10px] [max-width:calc(100%_-_34px)] [padding:2px_8px] bg-[color:#f5f5f5] text-[length:13px] font-bold leading-[20px] tracking-[0.1em] uppercase",
+    "absolute bottom-[18px] left-[17px] flex items-center gap-[10px] [max-width:calc(100%_-_34px)] [padding:2px_8px] bg-pn-bg-alt text-pn-ink text-[length:13px] font-bold leading-[20px] tracking-[0.1em] uppercase",
     "home-stack:text-[length:11px] home-stack:gap-[7px] home-stack:tracking-[0.06em]",
   ].join(" "),
   "organisations": [
@@ -202,11 +199,11 @@ export const homeStyles = {
     "relative aspect-[380_/_423] overflow-hidden rounded-[8px]",
   ].join(" "),
   "organisationName": [
-    "mt-[16px] text-[color:var(--home-blue)] text-center text-[length:24px] font-semibold leading-[32px]",
+    "mt-[16px] text-pn-ink-heading text-center text-[length:24px] font-semibold leading-[32px]",
     "home-tablet:text-[length:20px]",
   ].join(" "),
   "organisationDescription": [
-    "text-[color:var(--home-red-ink)] text-center text-[length:20px] font-semibold leading-[28px]",
+    "text-pn-ink-muted text-center text-[length:20px] font-semibold leading-[28px]",
     "home-tablet:text-[length:17px]",
   ].join(" "),
 } as const;
