@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { Skeleton } from "../components/ui/skeleton";
 import { BlurFade } from "../components/ui/blur-fade";
 import {
@@ -45,6 +44,9 @@ type GuideCard = {
 const ROWS_PER_COLUMN = 6;
 const BLUR_FADE_DELAY = 0.04;
 
+const ADMINISTRATIVE_MATTERS_TITLE = "administrative matters";
+const THINGS_TO_KNOW_TITLE = "things to know";
+
 const categories = [
   { name: "Before Acceptance", type: "before" },
   { name: "After Acceptance", type: "after" },
@@ -78,12 +80,13 @@ function createCards(guide: Guide): GuideCard[] {
     headingBlockId: "",
   };
 
-  if (title.trim().toLowerCase() !== "administrative matters") {
+  if (title.trim().toLowerCase() !== ADMINISTRATIVE_MATTERS_TITLE) {
     return [originalCard];
   }
 
   const splitIndex = links.findIndex(
-    (link) => link.label.trim().toLowerCase() === "things to know"
+    (link) =>
+      link.label.trim().toLowerCase() === THINGS_TO_KNOW_TITLE
   );
 
   if (splitIndex === -1) {
@@ -111,7 +114,6 @@ export default function GuidesSection({
 }: {
   type?: "before" | "after";
 }) {
-  const router = useRouter();
   const [guides, setGuides] = useState<Guide[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -187,64 +189,53 @@ export default function GuidesSection({
   return (
     <section
       id="guides"
-      className="min-w-0 scroll-mt-24 bg-[#F6F6F6]"
+      className="min-w-0 scroll-mt-24 bg-pn-bg-alt"
     >
       <div className="mx-auto min-w-0 max-w-6xl px-6 py-20">
-        {/* Heading and search */}
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-red-700">
-              — 01 / Guides
-            </p>
+      {/* Heading and search */}
+      <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <h2 className="text-3xl font-bold text-pn-ink-heading">
+          Guides
+        </h2>
 
-            <h2 className="mt-3 text-3xl font-bold text-[#25254D]">
-              Guides
-            </h2>
-          </div>
+        <div>
+          <label htmlFor="guide-search" className="sr-only">
+            Search guides
+          </label>
 
-          <div>
-            <label htmlFor="guide-search" className="sr-only">
-              Search guides
-            </label>
-
-            <input
-              id="guide-search"
-              type="search"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search guides..."
-              className="w-full border border-gray-200 bg-white px-4 py-3 text-sm md:w-72"
-            />
-          </div>
+          <input
+            id="guide-search"
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Search guides..."
+            className="w-full border border-pn-line bg-pn-surface px-4 py-3 text-[12px] leading-5 text-pn-ink placeholder:text-pn-ink-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-pn-focus-ring md:w-72 md:text-[16px] md:leading-6"
+          />
         </div>
+      </div>
 
-        {/* Category buttons */}
-        <div
-          role="group"
+        {/* Category links */}
+        <nav
           aria-label="Guide categories"
-          className="mt-8 flex flex-wrap gap-2"
+          className="mt-6 flex flex-wrap gap-2"
         >
           {categories.map((category) => (
-            <button
+            <Link
               key={category.type}
-              type="button"
-              onClick={() =>
-                router.replace(
-                  `/resources?tab=guides&type=${category.type}`,
-                  { scroll: false }
-                )
-              }
-              aria-pressed={type === category.type}
-              className={`px-6 py-3 text-sm font-medium transition-colors ${
+              href={`/resources?tab=guides&type=${category.type}`}
+              replace
+              scroll={false}
+              aria-current={type === category.type ? "page" : undefined}
+              className={`px-6 py-3 text-[16px] font-medium leading-[28px] transition-colors home-stack:text-[12px] home-stack:leading-[24px] ${
                 type === category.type
-                  ? "bg-[#25254D] text-white"
-                  : "bg-white text-[#25254D] hover:bg-[#EDCC24]"
+                  ? "bg-pn-primary text-pn-on-primary hover:bg-pn-primary-hover"
+                  : "bg-pn-surface text-pn-ink-heading hover:bg-pn-brand-yellow hover:text-pn-on-yellow"
               }`}
             >
               {category.name}
-            </button>
+            </Link>
           ))}
-        </div>
+        </nav>
 
         {/* Loading placeholders */}
         {loading && (
@@ -260,7 +251,7 @@ export default function GuidesSection({
               {Array.from({ length: 3 }, (_, index) => (
                 <div
                   key={index}
-                  className={`rounded-sm border border-gray-200 bg-white p-6 ${
+                  className={`rounded-sm border border-pn-line bg-pn-surface p-6 ${
                     isAfterAcceptance
                       ? "w-[308px] shrink-0"
                       : "w-[280px] min-w-0 shrink-0 md:w-auto"
@@ -306,7 +297,7 @@ export default function GuidesSection({
         )}
 
         {error && (
-          <p className="mt-8 text-sm text-red-700" role="alert">
+          <p className="mt-8 text-sm text-pn-tone-red-ink" role="alert">
             {error}
           </p>
         )}
@@ -319,7 +310,7 @@ export default function GuidesSection({
             role="region"
             aria-label={`${categories[activeCategory].name} guides`}
             tabIndex={0}
-            className={`mt-8 flex min-w-0 gap-6 overflow-x-auto pb-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#25254D] [scrollbar-color:#C43D3D_#DDDDDD] [scrollbar-width:thin] ${
+            className={`mt-8 flex min-w-0 gap-6 overflow-x-auto pb-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-pn-focus-ring [scrollbar-color:var(--pn-accent)_var(--pn-line)] [scrollbar-width:thin] ${
               isAfterAcceptance
                 ? ""
                 : "md:grid md:grid-cols-3 md:overflow-visible md:pb-0"
@@ -352,7 +343,7 @@ export default function GuidesSection({
               return (
                 <article
                   key={card.key}
-                  className={`rounded-sm border border-gray-200 bg-white p-6 ${
+                  className={`rounded-sm border border-pn-line bg-pn-surface p-6 ${
                     isAfterAcceptance
                       ? "shrink-0"
                       : "w-[280px] min-w-0 shrink-0 md:w-auto"
@@ -368,14 +359,14 @@ export default function GuidesSection({
                     inView
                     className="h-full w-full"
                   >
-                    <h4 className="border-l-2 border-red-700 pl-3 text-sm font-semibold text-[#25254D]">
+                    <h3 className="border-l-2 border-pn-brand-red pl-3 text-[18px] font-semibold leading-[30px] text-pn-ink-heading home-stack:text-[16px] home-stack:leading-[28px]">
                       <Link
                         href={headingHref}
-                        className="hover:underline"
+                        className="hover:text-pn-link-hover hover:underline"
                       >
                         {card.title}
                       </Link>
-                    </h4>
+                    </h3>
 
                     <div
                       className="mt-4 grid gap-6"
@@ -398,7 +389,7 @@ export default function GuidesSection({
                                   type,
                                   link.blockId
                                 )}
-                                className="block break-words text-sm leading-6 text-gray-600 hover:text-[#25254D] hover:underline"
+                                className="block break-words text-[16px] leading-[28px] text-pn-ink-muted hover:text-pn-link-hover hover:underline home-stack:text-[14px] home-stack:leading-[24px]"
                               >
                                 {link.label}
                               </Link>
@@ -413,7 +404,7 @@ export default function GuidesSection({
             })}
 
             {guideCards.length === 0 && (
-              <p className="col-span-full py-8 text-sm text-gray-600">
+              <p className="col-span-full py-8 text-sm text-pn-ink-muted">
                 {query
                   ? "No matching guides in this category."
                   : "No guides available in this category yet."}
