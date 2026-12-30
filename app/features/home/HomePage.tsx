@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import {
   aboutUsParagraphs,
@@ -47,19 +48,29 @@ export default function HomePage() {
               className={cn(homeStyles.button, homeStyles.buttonPrimary)}
             >
               Read student guides{" "}
-              <img src="/home/arrow-white.svg" width={26} height={26} alt="" />
+              <ArrowRight
+                size={26}
+                strokeWidth={1.5}
+                aria-hidden="true"
+                className="shrink-0"
+              />
             </Link>
             <Link
               href="/events"
               className={cn(homeStyles.button, homeStyles.buttonSecondary)}
             >
               Explore events{" "}
-              <img src="/home/arrow-red.svg" width={24} height={24} alt="" />
+              <ArrowRight
+                size={24}
+                strokeWidth={1.5}
+                aria-hidden="true"
+                className="shrink-0"
+              />
             </Link>
           </div>
         </div>
         <Image
-          src="/home/pinus-mark.png"
+          src="/logo-icon-pinus.svg"
           width={420}
           height={423}
           alt=""
@@ -75,7 +86,10 @@ export default function HomePage() {
       >
         <div>
           <div className={homeStyles.aboutLabel}>
-            <img src="/home/eyebrow-line.svg" width={45} height={4} alt="" />
+            <span
+              aria-hidden="true"
+              className="h-1 w-[45px] shrink-0 rounded-full bg-[var(--home-yellow)]"
+            />
             <p className={homeStyles.eyebrow}>Who we are</p>
           </div>
           <h2 id="about-title" className={homeStyles.heading}>

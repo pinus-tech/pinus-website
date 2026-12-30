@@ -159,9 +159,6 @@ export const homeStyles = {
     "[&:hover]:underline",
     "home-stack:whitespace-normal home-stack:text-[length:14px]",
   ].join(" "),
-  "moreArrow": [
-    "[transform:rotate(180deg)_scaleY(-1)]",
-  ].join(" "),
   "eventGrid": [
     "grid gap-[32px]",
     "home-stack:gap-[20px]",
