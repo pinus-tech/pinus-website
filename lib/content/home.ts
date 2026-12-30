@@ -49,13 +49,12 @@ type HomeEvent = {
   title: string;
   image: string;
   alt: string;
-  dot: string;
   crop?: "eventAgusnus" | "eventBonding";
 };
 
 export const HOME_EVENTS: readonly HomeEvent[] = [
-  { title: "AGUSNUS 2026", image: "/home/event-agusnus.png", alt: "Students taking part in an outdoor sack race at AGUSNUS", dot: "/home/caption-dot.svg", crop: "eventAgusnus" },
-  { title: "PINUS Halloween: Sugar & Screams", image: "/home/event-halloween.png", alt: "PINUS members celebrating Halloween in costume", dot: "/home/caption-dot.svg" },
-  { title: "Acai workshop", image: "/home/event-acai.png", alt: "PINUS members sharing an acai workshop", dot: "/home/caption-dot.svg" },
-  { title: "Committee Bonding", image: "/home/event-bonding.png", alt: "PINUS committee members at a bonding gathering", dot: "/home/caption-dot-bonding.svg", crop: "eventBonding" },
+  { title: "AGUSNUS 2026", image: "/home/event-agusnus.png", alt: "Students taking part in an outdoor sack race at AGUSNUS", crop: "eventAgusnus" },
+  { title: "PINUS Halloween: Sugar & Screams", image: "/home/event-halloween.png", alt: "PINUS members celebrating Halloween in costume" },
+  { title: "Acai workshop", image: "/home/event-acai.png", alt: "PINUS members sharing an acai workshop" },
+  { title: "Committee Bonding", image: "/home/event-bonding.png", alt: "PINUS committee members at a bonding gathering", crop: "eventBonding" },
 ];
