@@ -180,7 +180,7 @@ export default function HomePage() {
           <div className={homeStyles.aboutLabel}>
             <span
               aria-hidden="true"
-              className="h-1 w-[45px] shrink-0 rounded-full bg-[var(--home-yellow)]"
+              className="h-1 w-[45px] shrink-0 rounded-full bg-pn-brand-yellow"
             />
             <p className={homeStyles.eyebrow}>Who we are</p>
           </div>
@@ -205,7 +205,11 @@ export default function HomePage() {
       </section>
 
       {/* Vision */}
-      <section className={homeStyles.vision} aria-labelledby="vision-title">
+      <section
+        className={homeStyles.vision}
+        aria-labelledby="vision-title"
+        data-theme="dark"
+      >
         <img
           src="/logo-icon-pinus.svg"
           alt=""
