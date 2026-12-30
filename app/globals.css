@@ -99,6 +99,28 @@
   --pn-on-yellow: #000000;
 }
 
+/* Landing-page values verified against Figma frame 2123:89.
+   Keep the Unity semantic palette above unchanged; this frame uses distinct
+   body black, band colours, and mission card tints. */
+:root,
+[data-theme="light"] {
+  --pn-home-ink: #000000;
+  --pn-home-band: var(--pn-brand-blue);
+  --pn-home-band-ink: #ffffff;
+  --pn-home-mission-red-bg: #fee6e6;
+  --pn-home-mission-yellow-bg: #fcf3dc;
+  --pn-home-mission-blue-bg: #eff0f4;
+}
+
+[data-theme="dark"] {
+  --pn-home-ink: var(--pn-ink);
+  --pn-home-band: var(--pn-bg-band);
+  --pn-home-band-ink: #ffffff;
+  --pn-home-mission-red-bg: var(--pn-tone-red-bg);
+  --pn-home-mission-yellow-bg: var(--pn-tone-yellow-bg);
+  --pn-home-mission-blue-bg: var(--pn-tone-blue-bg);
+}
+
 /* Legacy palette: retained for existing components. New UI uses --pn-* tokens. */
 :root {
   --background: #ffffff;

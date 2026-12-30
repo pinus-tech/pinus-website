@@ -208,7 +208,6 @@ export default function HomePage() {
       <section
         className={homeStyles.vision}
         aria-labelledby="vision-title"
-        data-theme="dark"
       >
         <img
           src="/logo-icon-pinus.svg"
@@ -217,8 +216,13 @@ export default function HomePage() {
           className={cn(homeStyles.visionLogo, homeStyles.visionLogoLeft)}
         />
         <div className={homeStyles.visionCopy}>
-          <p className={homeStyles.eyebrow}>Vision</p>
-          <h2 id="vision-title" className={homeStyles.heading}>
+          <p className={cn(homeStyles.eyebrow, homeStyles.visionEyebrow)}>
+            Vision
+          </p>
+          <h2
+            id="vision-title"
+            className={cn(homeStyles.heading, homeStyles.visionHeading)}
+          >
             Our Vision
           </h2>
           <p className={homeStyles.visionText}>{visionText}</p>
