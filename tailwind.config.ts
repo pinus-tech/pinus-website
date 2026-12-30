@@ -20,6 +20,12 @@ export default {
       },
       colors: {
         pn: {
+          "home-ink": "var(--pn-home-ink)",
+          "home-band": "var(--pn-home-band)",
+          "home-band-ink": "var(--pn-home-band-ink)",
+          "home-mission-red-bg": "var(--pn-home-mission-red-bg)",
+          "home-mission-yellow-bg": "var(--pn-home-mission-yellow-bg)",
+          "home-mission-blue-bg": "var(--pn-home-mission-blue-bg)",
           "bg": "var(--pn-bg)",
           "bg-alt": "var(--pn-bg-alt)",
           "bg-band": "var(--pn-bg-band)",

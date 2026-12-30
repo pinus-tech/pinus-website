@@ -37,30 +37,44 @@ Avoid local hex values or new component-specific copies of the palette.
 
 There are 36 table tokens plus the two documented brand-fill text colours.
 `:root` defaults to light. Add `data-theme="dark"` to a page or band, or
-`data-theme="light"` inside a dark scope to reset the entire semantic palette.
-The landing-page Vision band uses a local dark scope. This change does not add
-a theme-switching control or migrate every legacy component to dark mode.
+`data-theme="light"` inside a dark scope to reset the semantic palette.
+There is no theme-switching control; legacy components have not all been
+migrated to dark mode.
 
-## Landing-page mapping
+## Landing-page mapping verified against Figma
 
-| Element | Semantic colour |
+Reference: https://www.figma.com/design/G4PRjCMLba9ReFIcgbuFjD/PINUS-Unity-design-system--Copy-?node-id=2123-89
+
+The approved landing-page frame uses some colours differently from the general
+Unity guidance. Centralising values must preserve the frame rather than change
+its appearance. The 38 general tokens keep their documented values; six
+`home-*` tokens preserve the frame's body black, inverse band text, band fill,
+and three mission-card tints.
+
+| Element | Token / light-mode Figma value |
 | --- | --- |
-| Page background / body copy | `bg` / `ink` |
-| Headings / lead and metadata | `ink-heading` / `ink-muted` |
-| Eyebrows / decorative yellow rule | `eyebrow` / `brand-yellow` |
-| Guide CTA | `primary`, `on-primary`, `primary-hover` |
-| Secondary action | `ink-heading`, `hover-tint` |
-| Vision band | `bg-band`, `ink`, `ink-heading`, `eyebrow` in dark scope |
-| Mission cards | Matching `tone-*-bg` and `tone-*-ink` |
-| Event captions / event link | `bg-alt`, `ink` / `link`, `link-hover` |
+| Body text and event captions | `home-ink`: #000000 |
+| Headings and organisation names | `ink-heading`: #232e6e |
+| Hero description, organisation subtitles, section labels | `eyebrow`: #ac2a25 |
+| Guide CTA fill / text | `brand-red`: #f7423b / `on-accent`: #ffffff |
+| Secondary action text and border | `brand-red`: #f7423b |
+| Vision background / text | `home-band`: #232e6e / `home-band-ink`: #ffffff |
+| Vision label and decorative yellow rule | `brand-yellow`: #ebb727 |
+| Mission numerals 1 and 5 / 2 and 4 / 3 | `brand-red` / `brand-yellow` / `tone-blue-ink` |
+| Mission titles | Matching `tone-*-ink`: #ac2a25, #6f530d, #232e6e |
+| Mission card backgrounds | `home-mission-red-bg`: #fee6e6, `home-mission-yellow-bg`: #fcf3dc, `home-mission-blue-bg`: #eff0f4 |
+| Event caption background / event link | `bg-alt`: #f5f5f5 / `link`: #232e6e |
 | Keyboard focus colour | `focus-ring` |
 
-The old mission tints (`#fee6e6`, `#fcf3dc`, `#eff0f4`) and hover red (`#db302a`)
-are not design-system values, so they were replaced with the approved semantic
-colours. Mission numbers use their tone's ink colour, avoiding yellow text on a
-light background. The guides CTA uses the primary palette; the accent palette
-is reserved for Join PINUS. These are intentional colour adjustments, while
-page structure, typography, spacing, assets, and navigation stay unchanged.
+The landing page's mission-number colour and title colour are separate roles.
+The Vision section has explicit inverse text styles rather than forcing all of
+its descendants into the generic dark palette. Dark `home-*` values fall back
+to the Unity dark surface/ink tokens where the Figma frame has no dark variant.
+
+Figma does not specify hover/focus states for this frame. Existing interactive
+behaviour uses the shared `accent-hover`, `hover-tint`, `link-hover`, and
+`focus-ring` tokens. Page structure, typography, spacing, assets, and navigation
+are unchanged by this colour correction.
 
 The existing `--blue-main`, `--red-main`, and other legacy variables retain
 their values for pages/components not migrated here. Email HTML, archived

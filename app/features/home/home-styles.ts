@@ -2,7 +2,7 @@
 // Responsive overrides follow the original inclusive Figma breakpoints.
 export const homeStyles = {
   "page": [
-    "text-pn-ink bg-pn-bg pb-[77px]",
+    "text-pn-home-ink bg-pn-bg pb-[77px]",
     "[&_a:focus-visible]:[outline:3px_solid_var(--pn-focus-ring)] [&_a:focus-visible]:outline-offset-[5px]",
     "[&_a_img]:shrink-0",
     "home-stack:pb-[64px]",
@@ -40,7 +40,7 @@ export const homeStyles = {
     "home-stack:max-w-[440px]",
   ].join(" "),
   "heroDescription": [
-    "max-w-[771px] text-pn-ink-muted text-[length:24px] leading-[30px]",
+    "max-w-[771px] text-pn-eyebrow text-[length:24px] leading-[30px]",
     "home-tablet:text-[length:20px] home-tablet:leading-[28px]",
     "home-stack:text-[length:18px] home-stack:leading-[28px]",
   ].join(" "),
@@ -54,16 +54,16 @@ export const homeStyles = {
     "home-phone:items-start home-phone:flex-col",
   ].join(" "),
   "button": [
-    "inline-flex items-center justify-center gap-[10px] [padding:8px_16px] border-2 border-pn-ink-heading rounded-[4px] text-[length:24px] leading-[27px] [transition:background-color_150ms_ease]",
+    "inline-flex items-center justify-center gap-[10px] [padding:8px_16px] border-2 border-pn-brand-red rounded-[4px] text-[length:24px] leading-[27px] [transition:background-color_150ms_ease]",
     "home-tablet:text-[length:18px]",
     "home-stack:text-[length:16px] home-stack:gap-[8px] home-stack:[padding:8px_12px]",
   ].join(" "),
   "buttonPrimary": [
-    "bg-pn-primary text-pn-on-primary border-pn-primary",
-    "hover:bg-pn-primary-hover hover:border-pn-primary-hover",
+    "bg-pn-brand-red text-pn-on-accent border-pn-brand-red",
+    "hover:bg-pn-accent-hover hover:border-pn-accent-hover",
   ].join(" "),
   "buttonSecondary": [
-    "text-pn-ink-heading",
+    "text-pn-brand-red",
     "hover:bg-pn-hover-tint",
   ].join(" "),
   "about": [
@@ -88,9 +88,15 @@ export const homeStyles = {
     "object-cover",
   ].join(" "),
   "vision": [
-    "relative isolate overflow-hidden mt-[132px] min-h-[320px] grid place-items-center [padding:60px_24px] bg-pn-bg-band text-pn-ink",
+    "relative isolate overflow-hidden mt-[132px] min-h-[320px] grid place-items-center [padding:60px_24px] bg-pn-home-band text-pn-home-band-ink",
     "home-tablet:mt-[88px]",
     "home-stack:mt-[64px] home-stack:[padding:56px_24px]",
+  ].join(" "),
+  "visionHeading": [
+    "text-pn-home-band-ink",
+  ].join(" "),
+  "visionEyebrow": [
+    "text-pn-brand-yellow",
   ].join(" "),
   "visionCopy": [
     "relative z-[1] max-w-[816px] text-center",
@@ -127,16 +133,16 @@ export const homeStyles = {
     "home-phone:[padding:32px_24px]",
   ].join(" "),
   "missionRed": [
-    "bg-pn-tone-red-bg [--mission-ink:var(--pn-tone-red-ink)]",
+    "bg-pn-home-mission-red-bg [--mission-ink:var(--pn-tone-red-ink)] [--mission-number:var(--pn-brand-red)]",
   ].join(" "),
   "missionYellow": [
-    "bg-pn-tone-yellow-bg [--mission-ink:var(--pn-tone-yellow-ink)]",
+    "bg-pn-home-mission-yellow-bg [--mission-ink:var(--pn-tone-yellow-ink)] [--mission-number:var(--pn-brand-yellow)]",
   ].join(" "),
   "missionBlue": [
-    "bg-pn-tone-blue-bg [--mission-ink:var(--pn-tone-blue-ink)]",
+    "bg-pn-home-mission-blue-bg [--mission-ink:var(--pn-tone-blue-ink)] [--mission-number:var(--pn-tone-blue-ink)]",
   ].join(" "),
   "missionNumber": [
-    "text-[color:var(--mission-ink)] text-[length:40px] font-bold leading-[48px] tracking-[-0.02em]",
+    "text-[color:var(--mission-number)] text-[length:40px] font-bold leading-[48px] tracking-[-0.02em]",
     "home-stack:text-[length:28px] home-stack:leading-[34px]",
   ].join(" "),
   "missionTitle": [
@@ -180,7 +186,7 @@ export const homeStyles = {
     "absolute left-[0] top-[-31.11%] w-[112.7%] h-[145.79%] max-w-none",
   ].join(" "),
   "eventCaption": [
-    "absolute bottom-[18px] left-[17px] flex items-center gap-[10px] [max-width:calc(100%_-_34px)] [padding:2px_8px] bg-pn-bg-alt text-pn-ink text-[length:13px] font-bold leading-[20px] tracking-[0.1em] uppercase",
+    "absolute bottom-[18px] left-[17px] flex items-center gap-[10px] [max-width:calc(100%_-_34px)] [padding:2px_8px] bg-pn-bg-alt text-pn-home-ink text-[length:13px] font-bold leading-[20px] tracking-[0.1em] uppercase",
     "home-stack:text-[length:11px] home-stack:gap-[7px] home-stack:tracking-[0.06em]",
   ].join(" "),
   "organisations": [
@@ -203,7 +209,7 @@ export const homeStyles = {
     "home-tablet:text-[length:20px]",
   ].join(" "),
   "organisationDescription": [
-    "text-pn-ink-muted text-center text-[length:20px] font-semibold leading-[28px]",
+    "text-pn-eyebrow text-center text-[length:20px] font-semibold leading-[28px]",
     "home-tablet:text-[length:17px]",
   ].join(" "),
 } as const;
