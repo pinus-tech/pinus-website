@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, Circle } from "lucide-react";
 import { HOME_EVENTS } from "@/lib/content/home";
 import { homeStyles } from "./home-styles";
 
@@ -20,12 +21,11 @@ export default function HomeEvents() {
         </div>
         <Link href="/events" className={homeStyles.moreLink}>
           See more here{" "}
-          <img
-            src="/home/arrow-blue.svg"
-            width={14.2071}
-            height={9.37377}
-            alt=""
-            className={homeStyles.moreArrow}
+          <ArrowRight
+            size={16}
+            strokeWidth={1.5}
+            aria-hidden="true"
+            className="shrink-0"
           />
         </Link>
       </div>
@@ -53,7 +53,12 @@ export default function HomeEvents() {
                   />
                 )}
                 <figcaption className={homeStyles.eventCaption}>
-                  <img src={event.dot} width={10} height={10} alt="" />
+                  <Circle
+                    size={10}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                    className="shrink-0"
+                  />
                   {event.title}
                 </figcaption>
               </figure>
