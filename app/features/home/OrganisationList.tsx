@@ -9,9 +9,9 @@ export default function OrganisationList() {
       aria-labelledby="organisations-title"
     >
       <div className={styles.organisationHeader}>
-        <p className={styles.eyebrow}>Organizations</p>
+        <p className={styles.eyebrow}>Organisations</p>
         <h2 id="organisations-title" className={styles.heading}>
-          Our Ad Hoc Organizations
+          Our Ad Hoc Organisations
         </h2>
       </div>
       <div className={styles.organisationGrid}>

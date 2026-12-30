@@ -1,14 +1,14 @@
 export const aboutUsParagraphs = [
-  "Perhimpunan Indonesia at NUS (PINUS) is a student organization dedicated to fostering a strong sense of community among Indonesian students at the National University of Singapore (NUS).",
+  "Perhimpunan Indonesia at NUS (PINUS) is a student organisation dedicated to fostering a strong sense of community among Indonesian students at the National University of Singapore (NUS).",
   "Through a variety of social, cultural, and educational events, we aim to preserve and promote Indonesian culture, while also helping members adapt to life in Singapore. PINUS serves as a platform for students to develop their talents, strengthen leadership skills, and build lifelong friendships with fellow Indonesians and the wider NUS community.",
 ] as const;
 
 // Retain the plain-text export for consumers that need a single paragraph.
 export const aboutUsText = aboutUsParagraphs.join(" ");
 export const visionText =
-  "To become an organization that aims to foster a sense of family and the spirit of mutual cooperation, as well as to provide a platform for Indonesian students at NUS to develop their potential, so they can contribute to both Indonesia and Singapore.";
+  "To become an organisation that aims to foster a sense of family and the spirit of mutual cooperation, as well as to provide a platform for Indonesian students at NUS to develop their potential, so they can contribute to both Indonesia and Singapore.";
 export const missionsPoints = [
-  "To become an organization that aims to foster a sense of family and the spirit of mutual cooperation, as well as to provide a platform for Indonesian students at NUS to develop their potential, so they can contribute to both Indonesia and Singapore.",
+  "To become an organisation that aims to foster a sense of family and the spirit of mutual cooperation, as well as to provide a platform for Indonesian students at NUS to develop their potential, so they can contribute to both Indonesia and Singapore.",
   "To serve as a platform for Indonesian students at NUS to build friendships and strengthen connections with one another.",
   "To become a network hub for students, assisting members in adapting to the environment of NUS and Singapore.",
   "To provide a space for Indonesian students at NUS to develop talents and nurture leadership skills.",
