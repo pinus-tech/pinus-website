@@ -1,59 +1,227 @@
 "use client";
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { usePublicData } from "@/lib/public-site/use-public-data";
-import {
-  EVENT_CATEGORIES,
-  type PublicEvent,
-} from "@/lib/content/event-categories";
-import { ContentState } from "@/app/components/site/ContentState";
-import EventCard from "./EventCard";
+
+import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Button } from "@/app/components/ui/button";
+import { BlurFade } from "@/app/components/ui/blur-fade";
+import { Skeleton } from "@/app/components/ui/skeleton";
+import { EventCard } from "@/app/components/unity/EventCard";
+import type { Tone } from "@/lib/content/events";
+
+interface PINUSEvent {
+  title: string;
+  description: string;
+  thumbnail?: string;
+  subcom: string;
+}
+
+const SUBCOM_TONES: Record<string, Tone> = {
+  Welfare: "red",
+  Tech: "blue",
+  PPD: "blue",
+  "Core Exco": "blue",
+  Ambassador: "yellow",
+  "Creative Marketing": "yellow",
+  Press: "neutral",
+};
+
+const CATEGORIES = [
+  "All",
+  "Core Exco",
+  "Creative Marketing",
+  "PPD",
+  "Ambassador",
+  "Press",
+  "Welfare",
+  "Tech",
+];
+
+const BLUR_FADE_DELAY = 0.04;
 
 export default function EventsPage() {
-  const params = useSearchParams();
-  const requested = params.get("type") ?? "All";
-  const selected = (EVENT_CATEGORIES as readonly string[]).includes(requested)
-    ? requested
-    : "All";
-  const { data, loading, error, retry } =
-    usePublicData<PublicEvent[]>("/api/events");
-  // Fetch once and filter locally; the legacy API returns all rows for a no-match filter.
-  const events = (Array.isArray(data) ? data : []).filter(
-    (event) => selected === "All" || event.subcom === selected,
-  );
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const queryType = searchParams.get("type") || "All";
+  const selected = CATEGORIES.includes(queryType) ? queryType : "All";
+
+  const [events, setEvents] = useState<PINUSEvent[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [retryCount, setRetryCount] = useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadEvents() {
+      setLoading(true);
+      setError(null);
+
+      try {
+        const response = await fetch("/api/events", {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to load events. Please try again.");
+        }
+
+        const data: PINUSEvent[] = await response.json();
+
+        if (!Array.isArray(data)) {
+          throw new Error("The events response was invalid.");
+        }
+
+        if (!controller.signal.aborted) {
+          setEvents(data);
+        }
+      } catch (error) {
+        if (controller.signal.aborted) return;
+
+        setError(
+          error instanceof Error
+            ? error.message
+            : "Failed to load events. Please try again."
+        );
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    void loadEvents();
+
+    return () => controller.abort();
+  }, [retryCount]);
+
+  function selectCategory(category: string) {
+    const params = new URLSearchParams(searchParams.toString());
+
+    if (category === "All") {
+      params.delete("type");
+    } else {
+      params.set("type", category);
+    }
+
+    const query = params.toString();
+
+    router.push(query ? `/events?${query}` : "/events", {
+      scroll: false,
+    });
+  }
+
+  const filteredEvents =
+    selected === "All"
+      ? events
+      : events.filter((event) => event.subcom === selected);
+
   return (
     <>
-      <nav
-        aria-label="Event categories"
-        className="mb-10 flex gap-4 overflow-x-auto pb-3"
-      >
-        {EVENT_CATEGORIES.map((category) => (
-          <Link
-            key={category}
-            href={`/events?type=${encodeURIComponent(category)}`}
-            scroll={false}
-            aria-current={selected === category ? "page" : undefined}
-            className={`shrink-0 rounded-2xl border border-blue-main px-4 py-2 ${selected === category ? "bg-blue-main font-semibold text-white" : "text-blue-main hover:bg-blue-main-10"}`}
-          >
-            {category}
-          </Link>
-        ))}
-      </nav>
-      {loading ? (
-        <ContentState message="Loading events…" />
-      ) : error ? (
-        <ContentState error message={error} onRetry={retry} />
-      ) : events.length === 0 ? (
-        <ContentState message="No events found." />
-      ) : (
-        <div className="grid grid-cols-1 justify-items-center gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {events.map((event, index) => (
-            <EventCard
-              key={`${event.title}-${index}`}
-              event={event}
-              index={index}
-            />
+      <div className="mx-auto my-8 w-full max-w-5xl">
+        <div
+          role="group"
+          aria-label="Filter events by committee"
+          className="flex items-center gap-4 overflow-x-auto px-4 pb-2"
+        >
+          {CATEGORIES.map((category) => (
+            <Button
+              key={category}
+              rounding="2xl"
+              className={`shrink-0 ${
+                selected === category ? "font-semibold" : ""
+              }`}
+              outline={selected !== category}
+              aria-pressed={selected === category}
+              onClick={() => selectCategory(category)}
+            >
+              {category}
+            </Button>
           ))}
+        </div>
+      </div>
+
+      {loading ? (
+        <div role="status" aria-label="Loading events">
+          <span className="sr-only">Loading events…</span>
+
+          <div
+            aria-hidden="true"
+            className="grid grid-cols-1 gap-6 min-[720px]:grid-cols-2 lg:grid-cols-3"
+          >
+            {Array.from({ length: 6 }, (_, index) => (
+              <div
+                key={index}
+                className="overflow-hidden rounded-[var(--radius-card,4px)] border border-[#e5e5e5] bg-white"
+              >
+                <Skeleton className="aspect-[16/10] w-full rounded-none" />
+
+                <div className="p-6">
+                  <Skeleton className="h-5 w-20" />
+                  <Skeleton className="mt-4 h-6 w-3/4" />
+                  <Skeleton className="mt-2 h-4 w-full" />
+                  <Skeleton className="mt-2 h-4 w-2/3" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : error ? (
+        <div className="space-y-4 py-8 text-center">
+          <p role="alert" className="text-red-600">
+            {error}
+          </p>
+
+          <Button onClick={() => setRetryCount((count) => count + 1)}>
+            Try again
+          </Button>
+        </div>
+      ) : filteredEvents.length === 0 ? (
+        <p role="status" className="py-8 text-center text-gray-500">
+          No events found.
+        </p>
+      ) : (
+        <div className="grid grid-cols-1 gap-6 min-[720px]:grid-cols-2 lg:grid-cols-3">
+          {filteredEvents.map((event, index) => {
+            const category =
+              event.subcom && event.subcom !== "No Subcom"
+                ? event.subcom
+                : undefined;
+
+            const description =
+              event.description && event.description !== "No Description"
+                ? event.description
+                : undefined;
+
+            const image =
+              event.thumbnail && event.thumbnail !== "No Image"
+                ? event.thumbnail
+                : undefined;
+
+            return (
+              <BlurFade
+                key={`${event.subcom}-${event.title}-${index}`}
+                delay={BLUR_FADE_DELAY * (index + 1.5)}
+                className="h-full"
+                inView
+              >
+                <EventCard
+                  title={event.title}
+                  description={description}
+                  category={category}
+                  tone={
+                    category
+                      ? SUBCOM_TONES[category] ?? "neutral"
+                      : "neutral"
+                  }
+                  image={image}
+                  imageAlt={event.title}
+                  seed={index}
+                />
+              </BlurFade>
+            );
+          })}
         </div>
       )}
     </>
