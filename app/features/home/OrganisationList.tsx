@@ -1,36 +1,40 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import { AD_HOC_ORGANISATIONS } from "@/lib/content/home";
+import styles from "./home.module.css";
 
 export default function OrganisationList() {
   return (
-    <>
-      <h2 className="text-2xl font-bold text-center text-[#727272] md:text-5xl md:mt-10">
-        Our Ad-Hoc Organisations
-      </h2>
-      {AD_HOC_ORGANISATIONS.map((organisation, index) => (
-        <div
-          key={organisation.name}
-          className={`flex flex-col items-center gap-5 w-full ${index > 0 ? "mt-10" : ""}`}
-        >
-          <div className="w-full relative aspect-video rounded-3xl overflow-hidden shadow-xl">
-            <Image
-              src={organisation.image}
-              fill
-              sizes="(min-width: 1024px) 944px, 100vw"
-              alt={organisation.name}
-              className="object-cover"
-            />
-          </div>
-          <div className="flex flex-col items-center gap-1 text-center">
-            <h3 className="text-xl font-bold text-[#9D8270] md:text-3xl">
+    <section
+      className={`${styles.section} ${styles.organisations}`}
+      aria-labelledby="organisations-title"
+    >
+      <div className={styles.organisationHeader}>
+        <p className={styles.eyebrow}>Organizations</p>
+        <h2 id="organisations-title" className={styles.heading}>
+          Our Ad Hoc Organizations
+        </h2>
+      </div>
+      <div className={styles.organisationGrid}>
+        {AD_HOC_ORGANISATIONS.map((organisation) => (
+          <article key={organisation.name}>
+            <div className={styles.organisationImage}>
+              <Image
+                src={organisation.image}
+                fill
+                sizes="(max-width: 900px) 420px, (max-width: 1440px) 27vw, 380px"
+                alt={organisation.name}
+                className={styles.cover}
+              />
+            </div>
+            <h3 className={styles.organisationName}>
               {organisation.name}
             </h3>
-            <p className="text-lg font-bold italic text-[#866C49] md:text-3xl">
+            <p className={styles.organisationDescription}>
               {organisation.description}
             </p>
-          </div>
-        </div>
-      ))}
-    </>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
