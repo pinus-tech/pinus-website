@@ -8,7 +8,7 @@ Work on Home, Resources, Committee, and Events. Resources contains both Guides a
 
 | Workstream | Start here | Supporting files |
 | --- | --- | --- |
-| Landing | `app/features/home/HomePage.tsx` | `OrganisationList.tsx`, `lib/content/home.ts`, `app/styles.module.css` |
+| Landing | `app/features/home/HomePage.tsx` (content and all sections) | `app/features/home/home-styles.ts` (Tailwind recipes) |
 | Resources | `app/features/resources/ResourcesPage.tsx` | `GuideList.tsx`, `GuideArticle.tsx`, `FaqSection.tsx`, `lib/content/faq.ts`, `lib/public-site/resources.ts` |
 | Committee | `app/features/committee/CommitteePage.tsx` | `CommitteeGroup.tsx`, `lib/data/committee.ts`, `lib/content/committee-groups.ts` |
 | Events | `app/features/events/EventsPage.tsx` | `EventCard.tsx`, `lib/content/event-categories.ts` |
@@ -18,7 +18,7 @@ Each `app/.../page.tsx` is a small route entry point. Keep page logic in its fea
 
 ## Data flow
 
-- Home: local copy and organisation image paths in `lib/content/home.ts`.
+- Home: page copy, mission cards, event photos, and organisation image paths at the top of `app/features/home/HomePage.tsx`.
 - Committee: the existing local roster in `lib/data/committee.ts`; no request is needed. The roster still says 2025/2026. Updating the year and people is a separate content task.
 - Guides: `/api/guides` reads the existing Notion guide database; `normalizeGuides` converts its fields for the UI. Keep Notion property parsing in that helper.
 - Guide articles: `/api/guides-page?id=...` returns the Notion record map. Articles stay within Resources. Internal Notion page links also use Resources URLs.
