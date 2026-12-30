@@ -1,35 +1,36 @@
 ﻿import Image from "next/image";
 import { AD_HOC_ORGANISATIONS } from "@/lib/content/home";
-import styles from "./home.module.css";
+import { homeStyles } from "./home-styles";
+import { cn } from "@/app/components/lib/utils";
 
 export default function OrganisationList() {
   return (
     <section
-      className={`${styles.section} ${styles.organisations}`}
+      className={cn(homeStyles.section, homeStyles.organisations)}
       aria-labelledby="organisations-title"
     >
-      <div className={styles.organisationHeader}>
-        <p className={styles.eyebrow}>Organisations</p>
-        <h2 id="organisations-title" className={styles.heading}>
+      <div className={homeStyles.organisationHeader}>
+        <p className={homeStyles.eyebrow}>Organisations</p>
+        <h2 id="organisations-title" className={homeStyles.heading}>
           Our Ad Hoc Organisations
         </h2>
       </div>
-      <div className={styles.organisationGrid}>
+      <div className={homeStyles.organisationGrid}>
         {AD_HOC_ORGANISATIONS.map((organisation) => (
           <article key={organisation.name}>
-            <div className={styles.organisationImage}>
+            <div className={homeStyles.organisationImage}>
               <Image
                 src={organisation.image}
                 fill
                 sizes="(max-width: 900px) 420px, (max-width: 1440px) 27vw, 380px"
                 alt={organisation.name}
-                className={styles.cover}
+                className={homeStyles.cover}
               />
             </div>
-            <h3 className={styles.organisationName}>
+            <h3 className={homeStyles.organisationName}>
               {organisation.name}
             </h3>
-            <p className={styles.organisationDescription}>
+            <p className={homeStyles.organisationDescription}>
               {organisation.description}
             </p>
           </article>
