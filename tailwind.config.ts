@@ -10,6 +10,11 @@ export default {
   ],
   theme: {
     extend: {
+      screens: {
+        "home-tablet": { max: "1100px" },
+        "home-stack": { max: "900px" },
+        "home-phone": { max: "479px" },
+      },
       fontFamily: {
         figtree: ["Figtree", "sans-serif"],
       },
