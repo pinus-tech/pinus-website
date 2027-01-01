@@ -70,7 +70,7 @@ export const CommCard = ({
 }) => (
     <div
         className={cn(
-            'font-figtree max-w-sm overflow-hidden flex flex-col items-center',
+            'max-w-sm overflow-hidden flex flex-col items-center',
             className
         )}>
         {children}

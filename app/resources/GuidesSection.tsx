@@ -209,7 +209,7 @@ export default function GuidesSection({
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search guides..."
-            className="w-full border border-pn-line bg-pn-surface px-4 py-3 text-[12px] leading-5 text-pn-ink placeholder:text-pn-ink-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-pn-focus-ring md:w-72 md:text-[16px] md:leading-6"
+            className="w-full border border-pn-line bg-pn-surface px-4 py-3 text-[0.75rem] leading-5 text-pn-ink placeholder:text-pn-ink-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-pn-focus-ring md:w-72 md:text-[1rem] md:leading-6"
           />
         </div>
       </div>
@@ -226,7 +226,7 @@ export default function GuidesSection({
               replace
               scroll={false}
               aria-current={type === category.type ? "page" : undefined}
-              className={`px-6 py-3 text-[16px] font-medium leading-[28px] transition-colors home-stack:text-[12px] home-stack:leading-[24px] ${
+              className={`px-6 py-3 text-[1rem] font-medium leading-[1.75rem] transition-colors home-stack:text-[0.75rem] home-stack:leading-[1.5rem] ${
                 type === category.type
                   ? "bg-pn-primary text-pn-on-primary hover:bg-pn-primary-hover"
                   : "bg-pn-surface text-pn-ink-heading hover:bg-pn-brand-yellow hover:text-pn-on-yellow"
@@ -253,8 +253,8 @@ export default function GuidesSection({
                   key={index}
                   className={`rounded-sm border border-pn-line bg-pn-surface p-6 ${
                     isAfterAcceptance
-                      ? "w-[308px] shrink-0"
-                      : "w-[280px] min-w-0 shrink-0 md:w-auto"
+                      ? "w-[19.25rem] shrink-0"
+                      : "w-[17.5rem] min-w-0 shrink-0 md:w-auto"
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -346,11 +346,11 @@ export default function GuidesSection({
                   className={`rounded-sm border border-pn-line bg-pn-surface p-6 ${
                     isAfterAcceptance
                       ? "shrink-0"
-                      : "w-[280px] min-w-0 shrink-0 md:w-auto"
+                      : "w-[17.5rem] min-w-0 shrink-0 md:w-auto"
                   }`}
                   style={
                     isAfterAcceptance
-                      ? { width: columnCount * 260 + 48 }
+                      ? { width: `${columnCount * 16.25 + 3}rem` }
                       : undefined
                   }
                 >
@@ -359,7 +359,7 @@ export default function GuidesSection({
                     inView
                     className="h-full w-full"
                   >
-                    <h3 className="border-l-2 border-pn-brand-red pl-3 text-[18px] font-semibold leading-[30px] text-pn-ink-heading home-stack:text-[16px] home-stack:leading-[28px]">
+                    <h3 className="border-l-2 border-pn-brand-red pl-3 text-[length:var(--pn-text-body-lg)] font-semibold leading-[var(--pn-leading-body-lg)] text-pn-ink-heading home-stack:text-[1rem] home-stack:leading-[1.75rem]">
                       <Link
                         href={headingHref}
                         className="hover:text-pn-link-hover hover:underline"
@@ -389,7 +389,7 @@ export default function GuidesSection({
                                   type,
                                   link.blockId
                                 )}
-                                className="block break-words text-[16px] leading-[28px] text-pn-ink-muted hover:text-pn-link-hover hover:underline home-stack:text-[14px] home-stack:leading-[24px]"
+                                className="block break-words text-[1rem] leading-[1.75rem] text-pn-ink-muted hover:text-pn-link-hover hover:underline home-stack:text-[0.875rem] home-stack:leading-[1.5rem]"
                               >
                                 {link.label}
                               </Link>

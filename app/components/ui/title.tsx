@@ -42,7 +42,7 @@ export const TitleHeader = ({
   return (
     <div
       className={cn(
-        "font-figtree py-2 px-3 flex flex-col items-center justify-center",
+        "py-2 px-3 flex flex-col items-center justify-center",
         className
       )}
     >
