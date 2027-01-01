@@ -41,7 +41,7 @@ export default async function ResourcesPage({
   if (guide) {
     return (
       <main id="main-content" className={mainClassName}>
-        <div className="mx-auto max-w-6xl px-6 py-12">
+        <div className="mx-auto [width:calc(100%_-_7.75rem)] max-w-[82.25rem] home-tablet:[width:calc(100%_-_6rem)] home-stack:[width:calc(100%_-_5rem)] home-phone:[width:calc(100%_-_3.5rem)] py-12">
           <GuideArticle
             key={guide}
             id={guide}
@@ -72,20 +72,20 @@ export default async function ResourcesPage({
 
       {/* Resources introduction */}
       <section className="bg-pn-bg">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-y-6 px-6 py-16 md:grid-cols-[1fr_17.5rem] md:gap-x-12">
+        <div className="mx-auto grid [width:calc(100%_-_7.75rem)] max-w-[82.25rem] home-tablet:[width:calc(100%_-_6rem)] home-stack:[width:calc(100%_-_5rem)] home-phone:[width:calc(100%_-_3.5rem)] grid-cols-1 gap-y-6 py-16 md:grid-cols-[1fr_17.5rem] md:gap-x-12">
           <div className="md:col-start-1 md:row-start-1">
             <h1 className="mt-5 text-[length:clamp(2.25rem,_3.89vw,_3.5rem)] font-bold leading-[1.1072] tracking-[-0.025em] text-pn-ink-heading">
               Resources
             </h1>
           </div>
 
-          <div className="hidden md:col-start-2 md:row-start-1 md:row-span-2 md:flex md:items-center md:justify-center">
+          <div className="hidden md:col-start-2 md:row-start-1 md:row-span-2 md:flex md:items-center md:justify-end">
             <Image
               src="/resources_logo.svg"
               alt=""
               width={240}
               height={240}
-              className="h-auto w-[15rem] -translate-x-16"
+              className="h-auto w-[15rem]"
             />
           </div>
 
@@ -129,7 +129,7 @@ export default async function ResourcesPage({
 
       {/* FAQ */}
       <section id="faq" className="scroll-mt-24 bg-pn-bg">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-8 px-6 py-16 md:grid-cols-[1fr_2fr] md:gap-x-16">
+        <div className="mx-auto grid [width:calc(100%_-_7.75rem)] max-w-[82.25rem] home-tablet:[width:calc(100%_-_6rem)] home-stack:[width:calc(100%_-_5rem)] home-phone:[width:calc(100%_-_3.5rem)] grid-cols-1 items-start gap-8 py-16 md:grid-cols-[1fr_2fr] md:gap-x-16">
           <div>
             <h2 className="mt-4 text-3xl font-bold leading-tight text-pn-ink-heading">
               Frequently Asked Questions

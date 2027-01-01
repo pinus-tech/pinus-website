@@ -1,8 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Circle } from "lucide-react";
+import { ArrowRight, ChevronDown, Circle } from "lucide-react";
 import { cn } from "@/app/components/lib/utils";
-import { ButtonLink } from "@/app/components/ui/button";
+import styles from "@/app/components/home/home.module.css";
+import { OrganisationCard } from "@/app/components/unity/OrganisationCard";
+import { EVENTS_SECTION } from "@/lib/content/events";
+import { introduction } from "@/lib/content/homepage";
+import { ORGANISATIONS } from "@/lib/content/organisations";
 
 const HOME_MISSIONS = [
   {
@@ -70,24 +74,6 @@ const HOME_EVENTS: readonly HomeEvent[] = [
   },
 ];
 
-const AD_HOC_ORGANISATIONS = [
-  {
-    name: "NUANSA",
-    description: "Cultural Productions",
-    image: "/adhoc-thumbnail-latest-nuansa.jpeg",
-  },
-  {
-    name: "Misi Kami Peduli",
-    description: "Volunteering Initiative",
-    image: "/adhoc-thumbnail-latest-mkp.jpeg",
-  },
-  {
-    name: "NUS CAC Angklung Ensemble",
-    description: "NUS Cultural Activity Club",
-    image: "/adhoc-thumbnail-angklung.jpg",
-  },
-] as const;
-
 export default function HomePage() {
   // The gallery alternates wide/narrow and narrow/wide photo rows.
   const eventRows = [HOME_EVENTS.slice(0, 2), HOME_EVENTS.slice(2)];
@@ -99,67 +85,53 @@ export default function HomePage() {
     >
       {/* Hero */}
       <section
-        className="grid grid-cols-[minmax(0,_818fr)_minmax(0,_420fr)] items-center gap-[0.625rem] max-w-[78rem] [width:calc(100%_-_12rem)] pt-16 [margin-inline:auto] home-tablet:[width:calc(100%_-_4rem)] home-stack:[width:calc(100%_-_2.5rem)] home-stack:grid-cols-[1fr] home-stack:pt-10 home-stack:gap-8"
         aria-labelledby="home-title"
+        className={`${styles.hero} leading-[1.625]`}
       >
-        <div className="flex flex-col items-start gap-6 home-stack:gap-5">
-          <div className="w-full">
-            <p className="text-[length:clamp(1.125rem,_1.704vw,_1.5335rem)] leading-[1.9375rem] home-stack:text-[length:1.0625rem] home-stack:leading-[1.625rem]">
-              The Indonesian Students’ Association at NUS
-            </p>
-            <h1 id="home-title">
-              <span className="sr-only">PINUS — Perhimpunan Indonesia NUS</span>
-              <Image
-                src="/logo-text-pinus.svg"
-                width={573}
-                height={106}
-                alt=""
-                priority
-                unoptimized
-                className="[width:min(100%,_35.8125rem)] h-auto mt-4 home-stack:max-w-[27.5rem]"
-              />
+        <Image
+          src={introduction.image}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className={styles.heroImage}
+          style={{ objectPosition: introduction.imagePosition }}
+        />
+        <div className={styles.heroOverlay} />
+        <div
+          className={`${styles.container} ${styles.heroContent} home-stack:!px-10 home-phone:!px-7`}
+        >
+          <div className={styles.heroMain}>
+            <h1 id="home-title" className={styles.heroTitle}>
+              {introduction.title}
             </h1>
+            <p className={styles.heroLead}>{introduction.lead}</p>
+            <div className={styles.actions}>
+              <Link href="/events" className={styles.heroButton}>
+                Explore our events
+              </Link>
+              <Link href="/resources" className={styles.heroSecondary}>
+                Read resources
+              </Link>
+            </div>
           </div>
-          <p className="max-w-[48.1875rem] text-pn-eyebrow text-[length:1.5rem] leading-[1.875rem] home-tablet:text-[length:1.25rem] home-tablet:leading-[1.75rem] home-stack:text-[length:1.125rem] home-stack:leading-[1.75rem]">
-            Whether you&apos;re preparing to join NUS or already studying here,
-            PINUS connects you with the Indonesian community, student
-            experiences, and resources to support your journey.
-          </p>
-          <div className="flex flex-wrap [gap:1rem_2.375rem] home-tablet:gap-3 home-phone:items-start home-phone:flex-col">
-            <ButtonLink href="/resources" size="hero">
-              Read student guides{" "}
-              <ArrowRight
-                size={26}
-                strokeWidth={1.5}
+          <div className={styles.scrollPrompt}>
+            <a href="#about" className={styles.scrollLink}>
+              <span>Get to know PINUS</span>
+              <ChevronDown
+                size={20}
                 aria-hidden="true"
-                className="shrink-0"
+                className={styles.scrollChevron}
               />
-            </ButtonLink>
-            <ButtonLink href="/events" size="hero" outline>
-              Explore events{" "}
-              <ArrowRight
-                size={24}
-                strokeWidth={1.5}
-                aria-hidden="true"
-                className="shrink-0"
-              />
-            </ButtonLink>
+            </a>
           </div>
         </div>
-        <Image
-          src="/logo-icon-pinus.svg"
-          width={420}
-          height={423}
-          alt=""
-          priority
-          unoptimized
-          className="w-full h-auto home-stack:[width:min(64%,_17.5rem)] home-stack:justify-self-center"
-        />
       </section>
 
       {/* About */}
       <section
-        className="[width:calc(100%_-_7.75rem)] [margin-inline:auto] mt-[8.25rem] home-tablet:[width:calc(100%_-_4rem)] home-tablet:mt-[5.5rem] home-stack:[width:calc(100%_-_2.5rem)] home-stack:mt-16 max-w-[79.625rem] grid grid-cols-[minmax(0,_572fr)_minmax(0,_654fr)] gap-12 [align-items:start] [&_h2]:mb-3 home-tablet:gap-8 home-tablet:items-center home-stack:grid-cols-[1fr] home-stack:gap-7"
+        id="about"
+        className="scroll-mt-32 [width:calc(100%_-_7.75rem)] [margin-inline:auto] mt-[8.25rem] home-tablet:[width:calc(100%_-_6rem)] home-tablet:mt-[5.5rem] home-stack:[width:calc(100%_-_5rem)] home-phone:[width:calc(100%_-_3.5rem)] home-stack:mt-16 max-w-[79.625rem] grid grid-cols-[minmax(0,_572fr)_minmax(0,_654fr)] gap-12 [align-items:start] [&_h2]:mb-3 home-tablet:gap-8 home-tablet:items-center home-stack:grid-cols-[1fr] home-stack:gap-7"
         aria-labelledby="about-title"
       >
         <div>
@@ -193,6 +165,9 @@ export default function HomePage() {
               wider NUS community.
             </p>
           </div>
+          <Link href="/committee" className={`${styles.aboutPrimaryLink} mt-4`}>
+            Meet the committee <span aria-hidden="true">→</span>
+          </Link>
         </div>
         <div className="relative aspect-[654_/_410] overflow-hidden rounded-[0.75rem]">
           <Image
@@ -207,16 +182,16 @@ export default function HomePage() {
 
       {/* Vision */}
       <section
-        className="relative isolate overflow-hidden mt-[8.25rem] min-h-[20rem] grid place-items-center [padding:3.75rem_1.5rem] bg-pn-home-band text-pn-home-band-ink home-tablet:mt-[5.5rem] home-stack:mt-16 home-stack:[padding:3.5rem_1.5rem]"
+        className="relative isolate overflow-hidden mt-[8.25rem] min-h-[20rem] grid place-items-center [padding:3.75rem_1.5rem] bg-pn-home-band text-pn-home-band-ink home-tablet:mt-[5.5rem] home-stack:mt-16 home-stack:[padding:5rem_2.5rem] home-phone:[padding:7rem_1.75rem]"
         aria-labelledby="vision-title"
       >
         <img
           src="/logo-icon-pinus.svg"
           alt=""
           aria-hidden="true"
-          className="absolute max-w-none pointer-events-none [left:calc(50%_-_58.125rem)] top-[-17.125rem] w-[26.25rem] h-[30.5rem] [transform:rotate(56.33deg)_skewX(8.38deg)] home-stack:left-[-8.75rem] home-stack:top-[-8.4375rem] home-stack:w-[13.125rem] home-stack:h-[15.25rem]"
+          className="absolute max-w-none pointer-events-none [left:max(50%_-_58.125rem,_-13.125rem)] top-[-17.125rem] w-[26.25rem] h-[30.5rem] [transform:rotate(56.33deg)_skewX(8.38deg)] home-stack:left-[-6.5rem] home-stack:top-[-8rem] home-stack:w-[13.125rem] home-stack:h-[15.25rem]"
         />
-        <div className="relative z-[1] max-w-[51rem] text-center">
+        <div className="relative z-[1] max-w-[min(51rem,_100%_-_24rem)] text-center home-stack:max-w-[min(51rem,_100%_-_5rem)] home-phone:max-w-none">
           <p className="text-[length:0.8125rem] font-bold leading-[1.25rem] tracking-[0.1em] uppercase text-pn-brand-yellow">
             Vision
           </p>
@@ -237,13 +212,13 @@ export default function HomePage() {
           src="/logo-icon-pinus.svg"
           alt=""
           aria-hidden="true"
-          className="absolute w-[26.25rem] h-[26.4375rem] max-w-none pointer-events-none [left:calc(50%_+_32.1875rem)] top-[8rem] [transform:rotate(-135.71deg)] home-stack:left-[auto] home-stack:right-[-8.75rem] home-stack:top-[auto] home-stack:bottom-[-5.3125rem] home-stack:w-[13.125rem] home-stack:h-[13.1875rem]"
+          className="absolute w-[26.25rem] h-[26.4375rem] max-w-none pointer-events-none [left:min(50%_+_32.1875rem,_100%_-_12.8125rem)] top-[8rem] [transform:rotate(-135.71deg)] home-stack:left-[auto] home-stack:right-[-7rem] home-stack:top-[auto] home-stack:bottom-[-6.5rem] home-stack:w-[13.125rem] home-stack:h-[13.1875rem]"
         />
       </section>
 
       {/* Mission */}
       <section
-        className="[width:calc(100%_-_7.75rem)] max-w-[82.25rem] [margin-inline:auto] mt-[8.25rem] home-tablet:[width:calc(100%_-_4rem)] home-tablet:mt-[5.5rem] home-stack:[width:calc(100%_-_2.5rem)] home-stack:mt-16 grid grid-cols-[repeat(3,_minmax(0,_1fr))] [gap:3.5rem_2.125rem] home-tablet:[gap:1.75rem_1.25rem] home-stack:grid-cols-[repeat(2,_minmax(0,_1fr))] home-stack:gap-5 home-phone:grid-cols-[1fr]"
+        className="[width:calc(100%_-_7.75rem)] max-w-[82.25rem] [margin-inline:auto] mt-[8.25rem] home-tablet:[width:calc(100%_-_6rem)] home-tablet:mt-[5.5rem] home-stack:[width:calc(100%_-_5rem)] home-phone:[width:calc(100%_-_3.5rem)] home-stack:mt-16 grid grid-cols-[repeat(3,_minmax(0,_1fr))] [gap:3.5rem_2.125rem] home-tablet:[gap:1.75rem_1.25rem] home-stack:grid-cols-[repeat(2,_minmax(0,_1fr))] home-stack:gap-5 home-phone:grid-cols-[1fr]"
         aria-labelledby="mission-title"
       >
         <div className="flex flex-col items-center justify-center min-h-[20rem] text-center home-stack:[grid-column:1_/_-1] home-stack:min-h-[auto] home-stack:pb-3">
@@ -261,7 +236,7 @@ export default function HomePage() {
           <article
             key={mission.title}
             className={cn(
-              "grid grid-cols-[max-content_minmax(0,_1fr)] content-center [align-items:start] gap-6 min-h-[20rem] [padding:2.5rem_1.75rem] rounded-[0.5rem] home-tablet:gap-4 home-tablet:[padding:2.25rem_1.375rem] home-stack:min-h-[0] home-stack:[padding:1.75rem_1.25rem] home-stack:gap-3 home-phone:[padding:2rem_1.5rem]",
+              "grid grid-cols-[max-content_minmax(0,_1fr)] content-start [align-items:start] gap-6 min-h-[20rem] [padding:2.5rem_1.75rem] rounded-[0.5rem] home-tablet:gap-4 home-tablet:[padding:2.25rem_1.375rem] home-stack:min-h-[0] home-stack:[padding:1.75rem_1.25rem] home-stack:gap-3 home-phone:[padding:2rem_1.5rem] home-stack:last:[grid-column:1_/_-1] home-stack:last:w-[calc(50%_-_0.625rem)] home-stack:last:justify-self-center home-phone:last:w-full",
               mission.tone,
             )}
           >
@@ -282,12 +257,37 @@ export default function HomePage() {
           </article>
         ))}
       </section>
+      {/* Organisations */}
+      <section
+        className="[width:calc(100%_-_7.75rem)] max-w-[82.25rem] [margin-inline:auto] mt-[8.25rem] home-tablet:[width:calc(100%_-_6rem)] home-tablet:mt-[5.5rem] home-stack:[width:calc(100%_-_5rem)] home-phone:[width:calc(100%_-_3.5rem)] home-stack:mt-16"
+        aria-labelledby="organisations-title"
+      >
+        <div className="text-center mb-[2.8125rem] home-stack:mb-7">
+          <p className="text-pn-eyebrow text-[length:0.8125rem] font-bold leading-[1.25rem] tracking-[0.1em] uppercase">
+            Organisations
+          </p>
+          <h2
+            id="organisations-title"
+            className="text-pn-ink-heading text-[length:clamp(2.25rem,_3.89vw,_3.5rem)] font-bold leading-[1.1072] tracking-[-0.025em]"
+          >
+            Our Organisations
+          </h2>
+        </div>
+        <ul className="grid grid-cols-1 gap-12 min-[720px]:grid-cols-3 min-[720px]:gap-6">
+          {ORGANISATIONS.map((organisation) => (
+            <li key={organisation.slug}>
+              <OrganisationCard {...organisation} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* Events */}
       <section
-        className="[width:calc(100%_-_7.75rem)] max-w-[82.25rem] [margin-inline:auto] mt-[8.25rem] home-tablet:[width:calc(100%_-_4rem)] home-tablet:mt-[5.5rem] home-stack:[width:calc(100%_-_2.5rem)] home-stack:mt-16"
+        className="[width:calc(100%_-_7.75rem)] max-w-[82.25rem] [margin-inline:auto] mt-[8.25rem] home-tablet:[width:calc(100%_-_6rem)] home-tablet:mt-[5.5rem] home-stack:[width:calc(100%_-_5rem)] home-phone:[width:calc(100%_-_3.5rem)] home-stack:mt-16"
         aria-labelledby="events-title"
       >
-        <div className="flex items-end justify-between gap-6 [margin:0_0_2rem_2.375rem] home-stack:ml-[0] home-stack:gap-4">
+        <div className="flex flex-wrap items-end justify-between gap-6 [margin:0_0_2rem_2.375rem] home-stack:ml-[0] home-stack:gap-4">
           <div>
             <p className="text-pn-eyebrow text-[length:0.8125rem] font-bold leading-[1.25rem] tracking-[0.1em] uppercase">
               Events
@@ -300,16 +300,11 @@ export default function HomePage() {
             </h2>
           </div>
           <Link
-            href="/events"
-            className="inline-flex items-center gap-2 text-pn-link text-[length:1rem] leading-[1.625rem] whitespace-nowrap hover:underline hover:text-pn-link-hover home-stack:whitespace-normal home-stack:text-[length:0.875rem]"
+            href={EVENTS_SECTION.seeAllHref}
+            className="inline-flex min-h-[2.75rem] shrink-0 items-center gap-2 whitespace-nowrap rounded-[var(--pn-radius-button)] border border-pn-ink-heading px-4 text-xs font-bold uppercase leading-5 tracking-[0.1em] text-pn-ink-heading hover:bg-pn-hover-tint"
           >
-            See more here{" "}
-            <ArrowRight
-              size={16}
-              strokeWidth={1.5}
-              aria-hidden="true"
-              className="shrink-0"
-            />
+            {EVENTS_SECTION.seeAllLabel}
+            <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
           </Link>
         </div>
         <div className="grid gap-8 home-stack:gap-5">
@@ -353,45 +348,6 @@ export default function HomePage() {
                 </figure>
               ))}
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Ad hoc organisations */}
-      <section
-        className="[width:calc(100%_-_7.75rem)] [margin-inline:auto] mt-[8.25rem] home-tablet:[width:calc(100%_-_4rem)] home-tablet:mt-[5.5rem] home-stack:[width:calc(100%_-_2.5rem)] home-stack:mt-16 max-w-[78.625rem]"
-        aria-labelledby="organisations-title"
-      >
-        <div className="text-center mb-[2.8125rem] home-stack:mb-7">
-          <p className="text-pn-eyebrow text-[length:0.8125rem] font-bold leading-[1.25rem] tracking-[0.1em] uppercase">
-            Organisations
-          </p>
-          <h2
-            id="organisations-title"
-            className="text-pn-ink-heading text-[length:clamp(2.25rem,_3.89vw,_3.5rem)] font-bold leading-[1.1072] tracking-[-0.025em]"
-          >
-            Our Ad Hoc Organisations
-          </h2>
-        </div>
-        <div className="grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[3.6875rem] home-tablet:gap-7 home-stack:grid-cols-[1fr] home-stack:gap-9 home-stack:max-w-[26.25rem] home-stack:[margin-inline:auto]">
-          {AD_HOC_ORGANISATIONS.map((organisation) => (
-            <article key={organisation.name}>
-              <div className="relative aspect-[380_/_423] overflow-hidden rounded-[0.5rem]">
-                <Image
-                  src={organisation.image}
-                  fill
-                  sizes="(max-width: 900px) 420px, (max-width: 1440px) 27vw, 380px"
-                  alt={organisation.name}
-                  className="object-cover"
-                />
-              </div>
-              <h3 className="mt-4 text-pn-ink-heading text-center text-[length:var(--pn-text-h3)] font-semibold leading-[var(--pn-leading-h3)] home-tablet:text-[length:1.25rem]">
-                {organisation.name}
-              </h3>
-              <p className="text-pn-eyebrow text-center text-[length:1.25rem] font-semibold leading-[1.75rem] home-tablet:text-[length:1.0625rem]">
-                {organisation.description}
-              </p>
-            </article>
           ))}
         </div>
       </section>

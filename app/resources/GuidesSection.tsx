@@ -191,7 +191,7 @@ export default function GuidesSection({
       id="guides"
       className="min-w-0 scroll-mt-24 bg-pn-bg-alt"
     >
-      <div className="mx-auto min-w-0 max-w-6xl px-6 py-20">
+      <div className="mx-auto min-w-0 [width:calc(100%_-_7.75rem)] max-w-[82.25rem] home-tablet:[width:calc(100%_-_6rem)] home-stack:[width:calc(100%_-_5rem)] home-phone:[width:calc(100%_-_3.5rem)] py-20">
       {/* Heading and search */}
       <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <h2 className="text-3xl font-bold text-pn-ink-heading">
@@ -226,7 +226,7 @@ export default function GuidesSection({
               replace
               scroll={false}
               aria-current={type === category.type ? "page" : undefined}
-              className={`px-6 py-3 text-[1rem] font-medium leading-[1.75rem] transition-colors home-stack:text-[0.75rem] home-stack:leading-[1.5rem] ${
+              className={`px-6 py-3 text-[1rem] font-medium leading-[1.75rem] transition-colors home-stack:text-[0.75rem] home-stack:leading-[1.5rem] home-phone:flex-1 home-phone:whitespace-nowrap home-phone:px-2 home-phone:text-center ${
                 type === category.type
                   ? "bg-pn-primary text-pn-on-primary hover:bg-pn-primary-hover"
                   : "bg-pn-surface text-pn-ink-heading hover:bg-pn-brand-yellow hover:text-pn-on-yellow"
