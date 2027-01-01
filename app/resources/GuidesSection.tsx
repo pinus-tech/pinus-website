@@ -31,32 +31,26 @@ const categories = [
   { name: "After Acceptance", type: "after" },
 ] as const;
 
-function getTitle(guide: Guide) {
-  return guide.properties.Name.title
-    .map((part) => part.plain_text)
-    .join("");
-}
-
-function getDescriptionLinks(guide: Guide): GuideLink[] {
-  return (guide.properties.Description?.rich_text ?? [])
-    .map((part) => part.plain_text)
-    .join("")
-    .split("\n")
-    .filter((line) => line.trim())
-    .map(splitGuideDescriptionLine);
-}
+type GuideCard = {
+  key: string;
+  slug: string;
+  title: string;
+  articleTitle: string;
+  links: GuideSection[];
+  headingAnchorId: string;
+};
 
 function createCards(guide: Guide): GuideCard[] {
-  const title = getTitle(guide) || "Untitled guide";
-  const links = getDescriptionLinks(guide);
+  const title = guide.title || "Untitled guide";
+  const links = Array.isArray(guide.sections) ? guide.sections : [];
 
   const originalCard: GuideCard = {
     key: guide.id,
-    guideId: guide.id,
+    slug: guide.slug,
     title,
     articleTitle: title,
     links,
-    headingBlockId: "",
+    headingAnchorId: "",
   };
 
   if (title.trim().toLowerCase() !== ADMINISTRATIVE_MATTERS_TITLE) {
@@ -64,8 +58,7 @@ function createCards(guide: Guide): GuideCard[] {
   }
 
   const splitIndex = links.findIndex(
-    (link) =>
-      link.label.trim().toLowerCase() === THINGS_TO_KNOW_TITLE
+    (link) => link.label.trim().toLowerCase() === THINGS_TO_KNOW_TITLE
   );
 
   if (splitIndex === -1) {
@@ -83,7 +76,7 @@ function createCards(guide: Guide): GuideCard[] {
       key: `${guide.id}-things`,
       title: links[splitIndex].label,
       links: links.slice(splitIndex + 1),
-      headingBlockId: links[splitIndex].blockId,
+      headingAnchorId: links[splitIndex].anchorId,
     },
   ];
 }
@@ -148,12 +141,14 @@ export default function GuidesSection({
     .filter((guide) => guide.chapter === categories[activeCategory].name)
     .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
 
-  const guideCards = categoryGuides.filter((guide) =>
-    [guide.title, ...(guide.sections ?? []).map((s) => s.label)]
-      .join(" ")
-      .toLowerCase()
-      .includes(query)
-  );
+  const guideCards = categoryGuides
+    .flatMap(createCards)
+    .filter((card) =>
+      [card.title, ...card.links.map((link) => link.label)]
+        .join(" ")
+        .toLowerCase()
+        .includes(query)
+    );
 
   return (
     <section
@@ -267,8 +262,8 @@ export default function GuidesSection({
                 : "md:grid md:grid-cols-3 md:overflow-visible md:pb-0"
             }`}
           >
-            {guideCards.map((guide, cardIndex) => {
-              const links = Array.isArray(guide.sections) ? guide.sections : [];
+            {guideCards.map((card, cardIndex) => {
+              const links = card.links;
               const columnCount = isAfterAcceptance
                 ? Math.max(1, Math.ceil(links.length / ROWS_PER_COLUMN))
                 : 1;
@@ -282,7 +277,12 @@ export default function GuidesSection({
                   )
                 : [links];
 
-              const headingHref = guideHref(guide.slug, guide.title, type);
+              const headingHref = guideHref(
+                card.slug,
+                card.articleTitle,
+                type,
+                card.headingAnchorId
+              );
 
               return (
                 <article
@@ -324,8 +324,8 @@ export default function GuidesSection({
                             <li key={`${link.anchorId}-${index}`}>
                               <Link
                                 href={guideHref(
-                                  guide.slug,
-                                  guide.title,
+                                  card.slug,
+                                  card.articleTitle,
                                   type,
                                   link.anchorId
                                 )}

@@ -10,7 +10,6 @@ import Link from "next/link";
 import GuidesSection from "./GuidesSection";
 import GuideArticle from "@/app/features/resources/GuideArticle";
 import { FAQ_ITEMS } from "@/lib/content/faq";
-import "react-notion-x/src/styles.css";
 import { ArrowRight } from "lucide-react";
 
 type ResourcesPageProps = {

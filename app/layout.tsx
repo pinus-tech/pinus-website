@@ -25,12 +25,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${jakarta.className} antialiased`}>
-        {/* <AuthProvider> — intentionally disabled for the public four-page site. */}
-        <Header />
-        {children}
-        <Footer />
-        {/* </AuthProvider> */}
+      <body className={`${jakarta.className} flex min-h-screen flex-col antialiased`}>
+        <AuthProvider>
+          <Header />
+          {children}
+          <Footer />
+        </AuthProvider>
         <Analytics />
       </body>
     </html>
