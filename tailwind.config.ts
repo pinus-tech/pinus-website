@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 import tailwindcssAnimate from "tailwindcss-animate";
 
 export default {
@@ -10,11 +11,6 @@ export default {
   ],
   theme: {
     extend: {
-      screens: {
-        "home-tablet": { max: "1100px" },
-        "home-stack": { max: "900px" },
-        "home-phone": { max: "479px" },
-      },
       colors: {
         pn: {
           "home-ink": "var(--pn-home-ink)",
@@ -113,5 +109,14 @@ export default {
     "bg-black-main-10",
     "bg-muted",
   ],
-  plugins: [tailwindcssAnimate],
+  plugins: [
+    tailwindcssAnimate,
+    // Max-width breakpoints. Kept out of `screens`, where they would disable
+    // Tailwind's min-[...] and max-[...] variants. Largest first, so the smallest wins.
+    plugin(({ addVariant }) => {
+      addVariant("home-tablet", "@media (max-width: 1100px)");
+      addVariant("home-stack", "@media (max-width: 900px)");
+      addVariant("home-phone", "@media (max-width: 479px)");
+    }),
+  ],
 } satisfies Config;
