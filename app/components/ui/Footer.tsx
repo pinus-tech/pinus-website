@@ -4,7 +4,7 @@ import { PUBLIC_NAVIGATION, SOCIAL_LINKS } from "@/lib/config/site";
 export default function Footer() {
   return (
     <footer className="bg-blue-main text-white">
-      <div className="mx-auto grid max-w-6xl gap-8 px-6 py-10 sm:grid-cols-3">
+      <div className="mx-auto grid [width:calc(100%_-_7.75rem)] max-w-[82.25rem] gap-8 py-10 sm:grid-cols-[1fr_auto_1fr] home-tablet:[width:calc(100%_-_6rem)] home-stack:[width:calc(100%_-_5rem)] home-phone:[width:calc(100%_-_3.5rem)]">
         <div>
           <h2 className="mb-3 text-lg font-bold">PINUS</h2>
           <p className="text-sm text-white/80">Perhimpunan Indonesia NUS</p>
@@ -24,7 +24,7 @@ export default function Footer() {
             ))}
           </ul>
         </nav>
-        <div>
+        <div className="sm:justify-self-end">
           <h2 className="mb-3 text-lg font-bold">Connect</h2>
           <div className="flex flex-wrap gap-4">
             {SOCIAL_LINKS.map(({ href, label, icon }) => (

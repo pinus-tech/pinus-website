@@ -48,7 +48,6 @@ const buttonSize = {
   md: "py-1.5 px-3.5 text-base",
   lg: "py-3 px-6 text-lg",
   cta: "gap-2 py-2 px-4 text-[1.125rem] leading-[1.625rem] home-stack:text-[1rem] home-stack:leading-[1.5rem]",
-  hero: "gap-[0.625rem] py-2 px-4 text-[1.5rem] leading-[1.6875rem] home-tablet:text-[1.125rem] home-stack:gap-2 home-stack:px-3 home-stack:text-[1rem]",
 };
 
 function buttonClasses({

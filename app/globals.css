@@ -124,8 +124,6 @@
   --pn-radius-button: 0.25rem;
   --pn-text-body-lg: 1.125rem;
   --pn-leading-body-lg: 1.875rem;
-  --pn-text-h3: 1.5rem;
-  --pn-leading-h3: 2rem;
 }
 
 /* Legacy palette: retained for existing components. New UI uses --pn-* tokens. */
