@@ -4,10 +4,15 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PUBLIC_NAVIGATION } from "@/lib/config/site";
+import { buildLoginUrl } from "@/lib/login-callback";
+import { useAuth } from "@/lib/contexts/AuthContext";
+import { Button } from "./button";
 
 export default function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const { user, logout, loading } = useAuth();
+  const loginHref = buildLoginUrl(pathname);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -28,6 +33,15 @@ export default function Header() {
       window.removeEventListener("keydown", closeOnEscape);
     };
   }, [menuOpen]);
+
+  const handleLogout = async () => {
+    await logout();
+    setMenuOpen(false);
+  };
+
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
 
   return (
     <>
@@ -76,6 +90,48 @@ export default function Header() {
             ))}
           </nav>
 
+          <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-3">
+            {loading ? (
+              <div className="h-7 w-7 animate-spin rounded-full border-2 border-blue-main border-t-transparent" />
+            ) : user ? (
+              <div className="flex items-center gap-2">
+                <Link href="/profile">
+                  <Button variant="blue" outline size="sm">
+                    Profile
+                  </Button>
+                </Link>
+                {user.isAdmin && (
+                  <Link href="/admin/dashboard">
+                    <Button variant="yellow" size="sm">
+                      Admin
+                    </Button>
+                  </Link>
+                )}
+                <Button onClick={handleLogout} variant="red" size="sm">
+                  Logout
+                </Button>
+              </div>
+            ) : (
+              <div className="flex shrink-0 items-center gap-5">
+                <Link
+                  href={loginHref}
+                  className="text-sm font-bold tracking-wider text-[#292F50] transition-colors hover:text-red-600"
+                >
+                  SIGN IN
+                </Link>
+                <Link href="/register">
+                  <Button
+                    variant="red"
+                    size="lg"
+                    className="rounded px-4 py-3 text-sm font-bold tracking-wide"
+                  >
+                    JOIN PINUS
+                  </Button>
+                </Link>
+              </div>
+            )}
+          </div>
+
           <button
             type="button"
             className="rounded-md border border-gray-200 px-3 py-2 text-gray-700 lg:hidden"
@@ -94,33 +150,81 @@ export default function Header() {
             aria-label="Mobile navigation"
             className="fixed inset-x-0 bottom-0 top-14 z-40 overflow-y-auto bg-white p-6 lg:hidden"
           >
-            <div className="flex flex-col gap-6">
-              {PUBLIC_NAVIGATION.map(({ href, label }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  onClick={() => setMenuOpen(false)}
-                  aria-current={pathname === href ? "page" : undefined}
-                  className={`block rounded-md px-3 py-3 text-lg transition-colors hover:bg-gray-50 hover:text-red-600 ${
-                    pathname === href
-                      ? "font-semibold text-red-600"
-                      : "text-[#292F50]"
-                  }`}
-                >
-                  {label}
-                </Link>
-              ))}
+            <div className="flex h-full flex-col justify-between gap-8">
+              <div className="flex flex-col gap-6">
+                {PUBLIC_NAVIGATION.map(({ href, label }) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    onClick={() => setMenuOpen(false)}
+                    aria-current={pathname === href ? "page" : undefined}
+                    className={`block rounded-md px-3 py-3 text-lg transition-colors hover:bg-gray-50 hover:text-red-600 ${
+                      pathname === href
+                        ? "font-semibold text-red-600"
+                        : "text-[#292F50]"
+                    }`}
+                  >
+                    {label}
+                  </Link>
+                ))}
+              </div>
+
+              <div className="border-t border-gray-100 pt-6">
+                {loading ? (
+                  <div className="flex justify-center">
+                    <div className="h-8 w-8 animate-spin rounded-full border-2 border-blue-main border-t-transparent" />
+                  </div>
+                ) : user ? (
+                  <div className="flex flex-col gap-3">
+                    <Link href="/profile" onClick={() => setMenuOpen(false)}>
+                      <Button variant="blue" outline className="w-full">
+                        Profile
+                      </Button>
+                    </Link>
+                    {user.isAdmin && (
+                      <Link
+                        href="/admin/dashboard"
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        <Button variant="yellow" className="w-full">
+                          Admin
+                        </Button>
+                      </Link>
+                    )}
+                    <Button
+                      onClick={handleLogout}
+                      variant="red"
+                      className="w-full"
+                    >
+                      Logout
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="flex flex-col gap-2">
+                    <Link href={loginHref} onClick={() => setMenuOpen(false)}>
+                      <Button variant="red" outline className="w-full">
+                        SIGN IN
+                      </Button>
+                    </Link>
+                    <Link href="/register" onClick={() => setMenuOpen(false)}>
+                      <Button variant="red" className="w-full">
+                        JOIN PINUS
+                      </Button>
+                    </Link>
+                  </div>
+                )}
+              </div>
             </div>
           </nav>
         )}
-
-        {/* Account controls and Participate remain disabled.
-            See docs/RESTORING_FEATURES.md for restoration instructions. */}
       </header>
 
-      {pathname !== "/" && (
-        <div className="h-14 lg:h-[128px]" aria-hidden="true" />
-      )}
+      {pathname !== "/" &&
+        pathname !== "/login" &&
+        pathname !== "/register" &&
+        pathname !== "/verify-email" && (
+          <div className="h-14 lg:h-[128px]" aria-hidden="true" />
+        )}
     </>
   );
 }

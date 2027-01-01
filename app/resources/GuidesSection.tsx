@@ -5,41 +5,20 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Skeleton } from "../components/ui/skeleton";
 import { BlurFade } from "../components/ui/blur-fade";
-import {
-  guideHref,
-  splitGuideDescriptionLine,
-} from "@/lib/public-site/resources";
+import { guideHref } from "@/lib/public-site/resources";
+
+type GuideSection = {
+  label: string;
+  anchorId: string;
+};
 
 type Guide = {
   id: string;
-  properties: {
-    Name: {
-      title: { plain_text: string }[];
-    };
-    Chapter: {
-      select: { name: string } | null;
-    };
-    Description?: {
-      rich_text: { plain_text: string }[];
-    };
-    Order?: {
-      number: number | null;
-    };
-  };
-};
-
-type GuideLink = {
-  label: string;
-  blockId: string;
-};
-
-type GuideCard = {
-  key: string;
-  guideId: string;
+  slug: string;
   title: string;
-  articleTitle: string;
-  links: GuideLink[];
-  headingBlockId: string;
+  chapter: string;
+  order: number;
+  sections: GuideSection[];
 };
 
 const ROWS_PER_COLUMN = 6;
@@ -49,62 +28,6 @@ const categories = [
   { name: "Before Acceptance", type: "before" },
   { name: "After Acceptance", type: "after" },
 ] as const;
-
-function getTitle(guide: Guide) {
-  return guide.properties.Name.title
-    .map((part) => part.plain_text)
-    .join("");
-}
-
-function getDescriptionLinks(guide: Guide): GuideLink[] {
-  return (guide.properties.Description?.rich_text ?? [])
-    .map((part) => part.plain_text)
-    .join("")
-    .split("\n")
-    .filter((line) => line.trim())
-    .map(splitGuideDescriptionLine);
-}
-
-function createCards(guide: Guide): GuideCard[] {
-  const title = getTitle(guide) || "Untitled guide";
-  const links = getDescriptionLinks(guide);
-
-  const originalCard: GuideCard = {
-    key: guide.id,
-    guideId: guide.id,
-    title,
-    articleTitle: title,
-    links,
-    headingBlockId: "",
-  };
-
-  if (title.trim().toLowerCase() !== "administrative matters") {
-    return [originalCard];
-  }
-
-  const splitIndex = links.findIndex(
-    (link) => link.label.trim().toLowerCase() === "things to know"
-  );
-
-  if (splitIndex === -1) {
-    return [originalCard];
-  }
-
-  return [
-    {
-      ...originalCard,
-      key: `${guide.id}-admin`,
-      links: links.slice(0, splitIndex),
-    },
-    {
-      ...originalCard,
-      key: `${guide.id}-things`,
-      title: links[splitIndex].label,
-      links: links.slice(splitIndex + 1),
-      headingBlockId: links[splitIndex].blockId,
-    },
-  ];
-}
 
 export default function GuidesSection({
   type = "before",
@@ -156,7 +79,7 @@ export default function GuidesSection({
       }
     }
 
-    loadGuides();
+    void loadGuides();
 
     return () => controller.abort();
   }, []);
@@ -164,31 +87,18 @@ export default function GuidesSection({
   const query = search.trim().toLowerCase();
 
   const categoryGuides = guides
-    .filter(
-      (guide) =>
-        guide.properties.Chapter.select?.name ===
-        categories[activeCategory].name
-    )
-    .sort(
-      (a, b) =>
-        (a.properties.Order?.number ?? Infinity) -
-        (b.properties.Order?.number ?? Infinity)
-    );
+    .filter((guide) => guide.chapter === categories[activeCategory].name)
+    .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
 
-  const guideCards = categoryGuides
-    .flatMap(createCards)
-    .filter((card) =>
-      [card.title, ...card.links.map((link) => link.label)]
-        .join(" ")
-        .toLowerCase()
-        .includes(query)
-    );
+  const guideCards = categoryGuides.filter((guide) =>
+    [guide.title, ...(guide.sections ?? []).map((s) => s.label)]
+      .join(" ")
+      .toLowerCase()
+      .includes(query)
+  );
 
   return (
-    <section
-      id="guides"
-      className="min-w-0 scroll-mt-24 bg-[#F6F6F6]"
-    >
+    <section id="guides" className="min-w-0 scroll-mt-24 bg-[#F6F6F6]">
       <div className="mx-auto min-w-0 max-w-6xl px-6 py-20">
         {/* Heading and search */}
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
@@ -197,9 +107,7 @@ export default function GuidesSection({
               — 01 / Guides
             </p>
 
-            <h2 className="mt-3 text-3xl font-bold text-[#25254D]">
-              Guides
-            </h2>
+            <h2 className="mt-3 text-3xl font-bold text-[#25254D]">Guides</h2>
           </div>
 
           <div>
@@ -271,33 +179,15 @@ export default function GuidesSection({
                       skeletonColor="blue"
                       className="h-5 w-1 shrink-0"
                     />
-                    <Skeleton
-                      skeletonColor="blue"
-                      className="h-5 w-3/4"
-                    />
+                    <Skeleton skeletonColor="blue" className="h-5 w-3/4" />
                   </div>
 
                   <div className="mt-6 space-y-4">
-                    <Skeleton
-                      skeletonColor="blue"
-                      className="h-4 w-full"
-                    />
-                    <Skeleton
-                      skeletonColor="blue"
-                      className="h-4 w-4/5"
-                    />
-                    <Skeleton
-                      skeletonColor="blue"
-                      className="h-4 w-3/5"
-                    />
-                    <Skeleton
-                      skeletonColor="blue"
-                      className="h-4 w-4/5"
-                    />
-                    <Skeleton
-                      skeletonColor="blue"
-                      className="h-4 w-2/3"
-                    />
+                    <Skeleton skeletonColor="blue" className="h-4 w-full" />
+                    <Skeleton skeletonColor="blue" className="h-4 w-4/5" />
+                    <Skeleton skeletonColor="blue" className="h-4 w-3/5" />
+                    <Skeleton skeletonColor="blue" className="h-4 w-4/5" />
+                    <Skeleton skeletonColor="blue" className="h-4 w-2/3" />
                   </div>
                 </div>
               ))}
@@ -325,33 +215,26 @@ export default function GuidesSection({
                 : "md:grid md:grid-cols-3 md:overflow-visible md:pb-0"
             }`}
           >
-            {guideCards.map((card, cardIndex) => {
+            {guideCards.map((guide, cardIndex) => {
+              const links = Array.isArray(guide.sections) ? guide.sections : [];
               const columnCount = isAfterAcceptance
-                ? Math.max(
-                    1,
-                    Math.ceil(card.links.length / ROWS_PER_COLUMN)
-                  )
+                ? Math.max(1, Math.ceil(links.length / ROWS_PER_COLUMN))
                 : 1;
 
               const columns = isAfterAcceptance
                 ? Array.from({ length: columnCount }, (_, index) =>
-                    card.links.slice(
+                    links.slice(
                       index * ROWS_PER_COLUMN,
                       (index + 1) * ROWS_PER_COLUMN
                     )
                   )
-                : [card.links];
+                : [links];
 
-              const headingHref = guideHref(
-                card.guideId,
-                card.articleTitle,
-                type,
-                card.headingBlockId
-              );
+              const headingHref = guideHref(guide.slug, guide.title, type);
 
               return (
                 <article
-                  key={card.key}
+                  key={guide.id}
                   className={`rounded-sm border border-gray-200 bg-white p-6 ${
                     isAfterAcceptance
                       ? "shrink-0"
@@ -369,34 +252,27 @@ export default function GuidesSection({
                     className="h-full w-full"
                   >
                     <h4 className="border-l-2 border-red-700 pl-3 text-sm font-semibold text-[#25254D]">
-                      <Link
-                        href={headingHref}
-                        className="hover:underline"
-                      >
-                        {card.title}
+                      <Link href={headingHref} className="hover:underline">
+                        {guide.title}
                       </Link>
                     </h4>
 
                     <div
                       className="mt-4 grid gap-6"
                       style={{
-                        gridTemplateColumns:
-                          `repeat(${columnCount}, minmax(0, 1fr))`,
+                        gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))`,
                       }}
                     >
                       {columns.map((column, columnIndex) => (
-                        <ul
-                          key={columnIndex}
-                          className="min-w-0 space-y-3"
-                        >
+                        <ul key={columnIndex} className="min-w-0 space-y-3">
                           {column.map((link, index) => (
-                            <li key={`${link.blockId}-${index}`}>
+                            <li key={`${link.anchorId}-${index}`}>
                               <Link
                                 href={guideHref(
-                                  card.guideId,
-                                  card.articleTitle,
+                                  guide.slug,
+                                  guide.title,
                                   type,
-                                  link.blockId
+                                  link.anchorId
                                 )}
                                 className="block break-words text-sm leading-6 text-gray-600 hover:text-[#25254D] hover:underline"
                               >

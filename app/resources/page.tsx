@@ -8,7 +8,6 @@ import Image from "next/image";
 import Link from "next/link";
 import GuidesSection from "./GuidesSection";
 import GuideArticle from "@/app/features/resources/GuideArticle";
-import "react-notion-x/src/styles.css";
 
 type ResourcesPageProps = {
   searchParams: Promise<{

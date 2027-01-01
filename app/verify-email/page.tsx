@@ -108,9 +108,9 @@ function VerifyEmailContent() {
 
   if (success) {
     return (
-      <div className="bg-gray-50 flex flex-col justify-center py-48 sm:px-6 lg:px-8">
-        <div className="mt-8 mx-auto w-96 flex justify-center">
-          <Card className="w-full pb-4">
+      <div className="flex flex-1 flex-col justify-center bg-gray-50 px-4 pt-24 pb-16 sm:px-6 lg:px-8 lg:pt-36">
+        <div className="mx-auto w-full max-w-md">
+          <Card className="w-full max-w-md border border-gray-200/80 bg-white p-2 pb-4 shadow-md">
             <CardContent className="text-center py-8">
               <div className="flex justify-center mb-4">
                 <div className="rounded-full bg-green-100 p-3">
@@ -146,9 +146,9 @@ function VerifyEmailContent() {
   }
 
   return (
-    <div className="bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="flex flex-1 flex-col justify-center bg-gray-50 px-4 pt-24 pb-16 sm:px-6 lg:px-8 lg:pt-36">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <h2 className="mt-6 text-center text-3xl font-bold text-gray-900">
+        <h2 className="text-center text-3xl font-bold text-gray-900">
           Verify Your Email
         </h2>
         <p className="mt-2 text-center text-sm text-gray-600">
@@ -165,8 +165,8 @@ function VerifyEmailContent() {
         </p>
       </div>
 
-      <div className="mt-8 mx-auto w-96 flex justify-center">
-        <Card className="w-full pb-4">
+      <div className="mx-auto mt-8 w-full max-w-md">
+        <Card className="w-full max-w-md border border-gray-200/80 bg-white p-2 pb-4 shadow-md">
           <CardHeader>
             <CardTitle>Enter Verification Code</CardTitle>
           </CardHeader>
@@ -246,9 +246,9 @@ function VerifyEmailContent() {
 
 function LoadingFallback() {
   return (
-    <div className="bg-gray-50 flex flex-col justify-center py-48 sm:px-6 lg:px-8">
-      <div className="mt-8 mx-auto w-96 flex justify-center">
-        <Card className="w-full pb-4">
+    <div className="flex flex-1 flex-col justify-center bg-gray-50 px-4 pt-24 pb-16 sm:px-6 lg:px-8 lg:pt-36">
+      <div className="mx-auto w-full max-w-md">
+        <Card className="w-full max-w-md border border-gray-200/80 bg-white p-2 pb-4 shadow-md">
           <CardContent className="text-center py-8">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-main mx-auto"></div>
             <p className="mt-4 text-gray-600">Loading...</p>

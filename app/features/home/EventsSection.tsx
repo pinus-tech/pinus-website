@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { EventCard } from "@/app/components/unity/EventCard";
+import dbConnect from "@/lib/mongodb";
+import Event from "@/lib/models/Event";
 import {
   EVENTS_SECTION,
   EVENT_CATEGORY_BADGES,
@@ -13,26 +15,46 @@ import {
 } from "@/lib/content/events";
 import "@/app/components/unity/unity-tokens.css";
 
-/**
- * Homepage Events section (PINUS Unity landing page, section 4).
- * Hanif places it on the homepage after Organisations.
- *
- * Order: upcoming events (soonest first), then the rest of FEATURED_EVENTS in
- * file order. "Sign up" only shows while an event's sign-up is open.
- *
- * Dates are checked when the page is rendered. The homepage is a static page,
- * so it must re-render regularly (e.g. `export const revalidate = 3600` in the
- * page file), or "upcoming" will stay as it was on the day of the build.
- *
- * `events` and `today` can be passed in for testing; the homepage uses neither.
- */
-export default function EventsSection({
-  events = FEATURED_EVENTS,
+async function loadFeaturedEventsFromDb(): Promise<EventRecord[] | null> {
+  try {
+    await dbConnect();
+    const docs = await Event.find({ published: true, featured: true })
+      .sort({ order: 1, createdAt: -1 })
+      .lean();
+
+    if (docs.length === 0) return null;
+
+    return docs.map((doc) => ({
+      slug: doc.slug || doc._id.toString(),
+      title: doc.title,
+      description: doc.description || "",
+      category: doc.category || "welfare",
+      when: doc.when || "",
+      date: doc.date || undefined,
+      image: doc.thumbnailUrl || undefined,
+      imageAlt: doc.imageAlt || doc.title,
+      imageCredit: doc.imageCredit || undefined,
+      href: doc.href || undefined,
+      signup:
+        doc.signupUrl && doc.signupCloses
+          ? { url: doc.signupUrl, closes: doc.signupCloses }
+          : doc.signupUrl
+            ? { url: doc.signupUrl, closes: "2999-12-31" }
+            : undefined,
+    }));
+  } catch {
+    return null;
+  }
+}
+
+export default async function EventsSection({
+  events: eventsProp,
   today = todayInSingapore(),
 }: {
   events?: readonly EventRecord[];
   today?: string;
 }) {
+  const events = eventsProp ?? (await loadFeaturedEventsFromDb()) ?? FEATURED_EVENTS;
   const upcoming = getUpcomingEvents(events, today);
   const others = events.filter((event) => !upcoming.includes(event));
   const shown = [...upcoming, ...others].slice(0, MAX_EVENT_CARDS);

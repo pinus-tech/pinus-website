@@ -39,10 +39,10 @@ export default function AdminShellHeader() {
           <span className="shrink-0 rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-indigo-700 ring-1 ring-indigo-100">
             Console
           </span>
-          <nav className="ml-1 hidden items-center gap-1 sm:flex">
+          <nav className="ml-1 flex items-center gap-1 overflow-x-auto no-scrollbar">
             <Link
               href="/admin/dashboard"
-              className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+              className={`shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                 pathname === "/admin/dashboard"
                   ? "bg-slate-900 text-white"
                   : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
@@ -51,8 +51,18 @@ export default function AdminShellHeader() {
               Members
             </Link>
             <Link
+              href="/admin/content"
+              className={`shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                pathname?.startsWith("/admin/content")
+                  ? "bg-blue-main text-white"
+                  : "text-slate-600 hover:bg-blue-50 hover:text-blue-main"
+              }`}
+            >
+              Content
+            </Link>
+            <Link
               href="/admin/short-links"
-              className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+              className={`shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                 pathname === "/admin/short-links"
                   ? "bg-indigo-600 text-white"
                   : "text-slate-600 hover:bg-indigo-50 hover:text-indigo-900"

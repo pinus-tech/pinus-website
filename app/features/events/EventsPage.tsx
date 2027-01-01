@@ -7,12 +7,19 @@ import { BlurFade } from "@/app/components/ui/blur-fade";
 import { Skeleton } from "@/app/components/ui/skeleton";
 import { EventCard } from "@/app/components/unity/EventCard";
 import type { Tone } from "@/lib/content/events";
+import { EVENT_SUBCOMS } from "@/lib/content/constants";
 
 interface PINUSEvent {
+  id?: string;
   title: string;
   description: string;
   thumbnail?: string;
   subcom: string;
+  when?: string;
+  imageCredit?: string;
+  href?: string;
+  signupUrl?: string;
+  signupCloses?: string;
 }
 
 const SUBCOM_TONES: Record<string, Tone> = {
@@ -25,18 +32,17 @@ const SUBCOM_TONES: Record<string, Tone> = {
   Press: "neutral",
 };
 
-const CATEGORIES = [
-  "All",
-  "Core Exco",
-  "Creative Marketing",
-  "PPD",
-  "Ambassador",
-  "Press",
-  "Welfare",
-  "Tech",
-];
-
+const CATEGORIES = ["All", ...EVENT_SUBCOMS];
 const BLUR_FADE_DELAY = 0.04;
+
+function isSignupStillOpen(signupUrl?: string, signupCloses?: string): boolean {
+  if (!signupUrl) return false;
+  if (!signupCloses) return true;
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Singapore",
+  }).format(new Date());
+  return today <= signupCloses;
+}
 
 export default function EventsPage() {
   const router = useRouter();
@@ -199,9 +205,14 @@ export default function EventsPage() {
                 ? event.thumbnail
                 : undefined;
 
+            const signupOpen = isSignupStillOpen(
+              event.signupUrl,
+              event.signupCloses
+            );
+
             return (
               <BlurFade
-                key={`${event.subcom}-${event.title}-${index}`}
+                key={event.id || `${event.subcom}-${event.title}-${index}`}
                 delay={BLUR_FADE_DELAY * (index + 1.5)}
                 className="h-full"
                 inView
@@ -215,8 +226,13 @@ export default function EventsPage() {
                       ? SUBCOM_TONES[category] ?? "neutral"
                       : "neutral"
                   }
+                  date={event.when || undefined}
                   image={image}
                   imageAlt={event.title}
+                  imageCredit={event.imageCredit || undefined}
+                  href={event.href || undefined}
+                  cta={signupOpen ? "Sign up" : undefined}
+                  ctaHref={signupOpen ? event.signupUrl : undefined}
                   seed={index}
                 />
               </BlurFade>

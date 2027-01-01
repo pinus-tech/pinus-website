@@ -101,6 +101,7 @@ export function EventCard({
               src={image}
               alt={imageAlt}
               fill
+              unoptimized={image.startsWith("/api/media/")}
               sizes="(min-width: 1200px) 384px, (min-width: 720px) 50vw, 100vw"
               className="object-cover"
             />

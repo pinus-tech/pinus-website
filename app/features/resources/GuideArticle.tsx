@@ -1,14 +1,17 @@
 "use client";
-import { useEffect, useMemo } from "react";
-import Link from "next/link";
-import { NotionRenderer } from "react-notion-x";
-import type { ExtendedRecordMap } from "notion-types";
-import { usePublicData } from "@/lib/public-site/use-public-data";
-import { prepareNotionRecordMap } from "@/lib/prepare-notion-record-map";
-import { ContentState } from "@/app/components/site/ContentState";
-import { guideHref } from "@/lib/public-site/resources";
 
-const HiddenCollection = () => null;
+import Link from "next/link";
+import { usePublicData } from "@/lib/public-site/use-public-data";
+import { ContentState } from "@/app/components/site/ContentState";
+import MarkdownArticle from "@/app/components/ui/MarkdownArticle";
+
+interface GuideDetailResponse {
+  id: string;
+  slug: string;
+  title: string;
+  chapter: string;
+  content: string;
+}
 
 /** Article selection is a query parameter: Resources remains one page route. */
 export default function GuideArticle({
@@ -20,56 +23,39 @@ export default function GuideArticle({
   title: string;
   type: "before" | "after";
 }) {
-  const { data, loading, error, retry } = usePublicData<ExtendedRecordMap>(
-    `/api/guides-page?id=${encodeURIComponent(id)}`,
+  const { data, loading, error, retry } = usePublicData<GuideDetailResponse>(
+    `/api/guides-page?id=${encodeURIComponent(id)}`
   );
-  const recordMap = useMemo(
-    () => (data?.block ? prepareNotionRecordMap(data) : null),
-    [data],
-  );
-  useEffect(() => {
-    if (!recordMap) return;
-    const scrollToSection = () => {
-      let hash = window.location.hash.slice(1);
-      try {
-        hash = decodeURIComponent(hash);
-      } catch {
-        return;
-      }
-      if (hash)
-        document.getElementById(hash)?.scrollIntoView({ block: "start" });
-    };
-    const frame = requestAnimationFrame(scrollToSection);
-    window.addEventListener("hashchange", scrollToSection);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("hashchange", scrollToSection);
-    };
-  }, [recordMap]);
+
+  const heading = data?.title || title;
+
   return (
-    <section aria-label={title} className="[&_[id]]:scroll-mt-24">
+    <section aria-label={heading} className="[&_[id]]:scroll-mt-24">
       <Link
         href={`/resources?tab=guides&type=${type}`}
         className="mb-6 inline-block text-blue-main underline"
       >
-        Back to guides
+        ← Back to guides
       </Link>
-      <h2 className="mb-6 text-2xl font-bold">{title}</h2>
+      <h2 className="mb-6 text-3xl font-bold text-[#25254D]">{heading}</h2>
       {loading ? (
         <ContentState message="Loading guide…" />
-      ) : error || !recordMap ? (
+      ) : error || !data ? (
         <ContentState
           error
           message={error || "This guide is unavailable."}
           onRetry={retry}
         />
       ) : (
-        <NotionRenderer
-          recordMap={recordMap}
-          fullPage={false}
-          components={{ Collection: HiddenCollection }}
-          mapPageUrl={(pageId) => guideHref(pageId, "Guide", type)}
-        />
+        <article className="rounded-xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
+          {data.content.trim() ? (
+            <MarkdownArticle content={data.content} />
+          ) : (
+            <p className="text-sm text-gray-500">
+              No content has been added to this guide yet.
+            </p>
+          )}
+        </article>
       )}
     </section>
   );

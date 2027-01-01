@@ -10,19 +10,25 @@ import {
 } from "@/app/components/ui/guide-card";
 import { ContentState } from "@/app/components/site/ContentState";
 import { usePublicData } from "@/lib/public-site/use-public-data";
-import {
-  guideHref,
-  normalizeGuides,
-  splitGuideDescriptionLine,
-} from "@/lib/public-site/resources";
+import { guideHref } from "@/lib/public-site/resources";
+
+interface GuideSummary {
+  id: string;
+  slug: string;
+  title: string;
+  chapter: string;
+  order: number;
+  sections: { label: string; anchorId: string }[];
+}
 
 export default function GuideList({ type }: { type: "before" | "after" }) {
   const { data, loading, error, retry } =
-    usePublicData<Parameters<typeof normalizeGuides>[0]>("/api/guides");
+    usePublicData<GuideSummary[]>("/api/guides");
   const chapter = type === "before" ? "Before Acceptance" : "After Acceptance";
-  const guides = normalizeGuides(Array.isArray(data) ? data : []).filter(
-    (guide) => guide.chapter === chapter,
+  const guides = (Array.isArray(data) ? data : []).filter(
+    (guide) => guide.chapter === chapter
   );
+
   return (
     <>
       <nav
@@ -34,7 +40,11 @@ export default function GuideList({ type }: { type: "before" | "after" }) {
             key={value}
             href={`/resources?tab=guides&type=${value}`}
             aria-current={type === value ? "page" : undefined}
-            className={`rounded-2xl border border-blue-main px-4 py-2 ${type === value ? "bg-blue-main font-semibold text-white" : "text-blue-main hover:bg-blue-main-10"}`}
+            className={`rounded-2xl border border-blue-main px-4 py-2 ${
+              type === value
+                ? "bg-blue-main font-semibold text-white"
+                : "text-blue-main hover:bg-blue-main-10"
+            }`}
           >
             {value === "before" ? "Before Acceptance" : "After Acceptance"}
           </Link>
@@ -60,37 +70,30 @@ export default function GuideList({ type }: { type: "before" | "after" }) {
                 <GuideCardBody>
                   <GuideCardTitle>
                     <Link
-                      href={guideHref(guide.id, guide.title, type)}
+                      href={guideHref(guide.slug, guide.title, type)}
                       className="hover:underline"
                     >
                       {guide.title}
                     </Link>
                   </GuideCardTitle>
                   <GuideCardText>
-                    {guide.description ? (
-                      guide.description
-                        .split("\n")
-                        .filter(Boolean)
-                        .map((line, i) => {
-                          const { label, blockId } =
-                            splitGuideDescriptionLine(line);
-                          return (
-                            <Link
-                              key={i}
-                              href={guideHref(
-                                guide.id,
-                                guide.title,
-                                type,
-                                blockId,
-                              )}
-                              className="italic hover:underline"
-                            >
-                              {label}
-                            </Link>
-                          );
-                        })
+                    {guide.sections && guide.sections.length > 0 ? (
+                      guide.sections.map((section, i) => (
+                        <Link
+                          key={`${section.anchorId}-${i}`}
+                          href={guideHref(
+                            guide.slug,
+                            guide.title,
+                            type,
+                            section.anchorId
+                          )}
+                          className="italic hover:underline"
+                        >
+                          {section.label}
+                        </Link>
+                      ))
                     ) : (
-                      <p>No description available.</p>
+                      <p>No sections listed yet.</p>
                     )}
                   </GuideCardText>
                 </GuideCardBody>
