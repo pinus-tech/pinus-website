@@ -15,9 +15,6 @@ export default {
         "home-stack": { max: "900px" },
         "home-phone": { max: "479px" },
       },
-      fontFamily: {
-        figtree: ["Figtree", "sans-serif"],
-      },
       colors: {
         pn: {
           "home-ink": "var(--pn-home-ink)",

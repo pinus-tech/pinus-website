@@ -90,7 +90,7 @@ const SelectTrigger = React.forwardRef<
         className={cn(
           variantStyle,
           buttonSize[size],
-          "transition-colors duration-200 font-figtree",
+          "transition-colors duration-200",
           borderRadiusClass,
           "flex w-full items-center justify-between h-fit",
           "focus:outline-none focus:ring-0",
@@ -189,7 +189,7 @@ const SelectContent = React.forwardRef<
         <SelectPrimitive.Content
           ref={ref}
           className={cn(
-            "relative z-50 max-h-96 min-w-[8rem] overflow-hidden border shadow-md font-figtree",
+            "relative z-50 max-h-96 min-w-[8rem] overflow-hidden border shadow-md",
             borderRadiusClass,
             outline
               ? "bg-white"
