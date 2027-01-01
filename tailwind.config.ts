@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 import tailwindcssAnimate from "tailwindcss-animate";
 
 export default {
@@ -10,10 +11,53 @@ export default {
   ],
   theme: {
     extend: {
-      fontFamily: {
-        figtree: ["Figtree", "sans-serif"],
-      },
       colors: {
+        pn: {
+          "home-ink": "var(--pn-home-ink)",
+          "home-band": "var(--pn-home-band)",
+          "home-band-ink": "var(--pn-home-band-ink)",
+          "home-mission-red-bg": "var(--pn-home-mission-red-bg)",
+          "home-mission-yellow-bg": "var(--pn-home-mission-yellow-bg)",
+          "home-mission-blue-bg": "var(--pn-home-mission-blue-bg)",
+          "bg": "var(--pn-bg)",
+          "bg-alt": "var(--pn-bg-alt)",
+          "bg-band": "var(--pn-bg-band)",
+          "surface": "var(--pn-surface)",
+          "media-bg": "var(--pn-media-bg)",
+          "media-dot": "var(--pn-media-dot)",
+          "ink": "var(--pn-ink)",
+          "ink-heading": "var(--pn-ink-heading)",
+          "ink-muted": "var(--pn-ink-muted)",
+          "eyebrow": "var(--pn-eyebrow)",
+          "line": "var(--pn-line)",
+          "line-strong": "var(--pn-line-strong)",
+          "primary": "var(--pn-primary)",
+          "primary-hover": "var(--pn-primary-hover)",
+          "on-primary": "var(--pn-on-primary)",
+          "accent": "var(--pn-accent)",
+          "accent-hover": "var(--pn-accent-hover)",
+          "on-accent": "var(--pn-on-accent)",
+          "hover-tint": "var(--pn-hover-tint)",
+          "link": "var(--pn-link)",
+          "link-hover": "var(--pn-link-hover)",
+          "focus-ring": "var(--pn-focus-ring)",
+          "brand-red": "var(--pn-brand-red)",
+          "brand-yellow": "var(--pn-brand-yellow)",
+          "brand-blue": "var(--pn-brand-blue)",
+          "logo-navy": "var(--pn-logo-navy)",
+          "logo-word": "var(--pn-logo-word)",
+          "tone-blue-bg": "var(--pn-tone-blue-bg)",
+          "tone-blue-ink": "var(--pn-tone-blue-ink)",
+          "tone-red-bg": "var(--pn-tone-red-bg)",
+          "tone-red-ink": "var(--pn-tone-red-ink)",
+          "tone-yellow-bg": "var(--pn-tone-yellow-bg)",
+          "tone-yellow-ink": "var(--pn-tone-yellow-ink)",
+          "tone-neutral-bg": "var(--pn-tone-neutral-bg)",
+          "tone-neutral-ink": "var(--pn-tone-neutral-ink)",
+          "overlay": "var(--pn-overlay)",
+          "on-red": "var(--pn-on-red)",
+          "on-yellow": "var(--pn-on-yellow)",
+        },
         background: "var(--background)",
         foreground: "var(--foreground)",
         "blue-main": "var(--blue-main)",
@@ -65,5 +109,14 @@ export default {
     "bg-black-main-10",
     "bg-muted",
   ],
-  plugins: [tailwindcssAnimate],
+  plugins: [
+    tailwindcssAnimate,
+    // Max-width breakpoints. Kept out of `screens`, where they would disable
+    // Tailwind's min-[...] and max-[...] variants. Largest first, so the smallest wins.
+    plugin(({ addVariant }) => {
+      addVariant("home-tablet", "@media (max-width: 1100px)");
+      addVariant("home-stack", "@media (max-width: 900px)");
+      addVariant("home-phone", "@media (max-width: 479px)");
+    }),
+  ],
 } satisfies Config;

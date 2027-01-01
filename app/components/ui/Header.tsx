@@ -47,13 +47,13 @@ export default function Header() {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:p-3 focus:text-blue-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-pn-surface focus:p-3 focus:text-blue-main"
       >
         Skip to content
       </a>
 
       <header className="fixed left-0 top-0 z-50 w-full bg-transparent">
-        <div className="relative z-50 mx-auto mt-0 flex h-14 w-full items-center justify-between gap-4 bg-white px-4 py-2 shadow-md sm:px-6 lg:mt-6 lg:h-auto lg:w-[80%] lg:max-w-[1500px] lg:rounded lg:px-4 lg:py-2">
+        <div className="relative z-50 mx-auto mt-0 flex h-14 w-full items-center justify-between gap-4 bg-pn-surface px-4 py-2 shadow-md sm:px-6 lg:mt-6 lg:h-auto lg:w-[80%] lg:max-w-[1500px] lg:rounded lg:px-4 lg:py-2">
           <Link
             href="/"
             aria-label="PINUS home"
@@ -148,7 +148,7 @@ export default function Header() {
           <nav
             id="mobile-navigation"
             aria-label="Mobile navigation"
-            className="fixed inset-x-0 bottom-0 top-14 z-40 overflow-y-auto bg-white p-6 lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-14 z-40 overflow-y-auto bg-pn-surface p-6 lg:hidden"
           >
             <div className="flex h-full flex-col justify-between gap-8">
               <div className="flex flex-col gap-6">

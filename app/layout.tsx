@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { Figtree } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "./components/ui/Header";
 import Footer from "./components/ui/Footer";
 import { AuthProvider } from "@/lib/contexts/AuthContext";
 import { Analytics } from "@vercel/analytics/next";
 
-const figtree = Figtree({
-  variable: "--font-figtree",
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -25,12 +25,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${figtree.className} flex min-h-screen flex-col antialiased`}>
-        <AuthProvider>
-          <Header />
-          {children}
-          <Footer />
-        </AuthProvider>
+      <body className={`${jakarta.className} antialiased`}>
+        {/* <AuthProvider> — intentionally disabled for the public four-page site. */}
+        <Header />
+        {children}
+        <Footer />
+        {/* </AuthProvider> */}
         <Analytics />
       </body>
     </html>

@@ -11,7 +11,7 @@ export const Card = ({
 }) => (
   <div
     className={cn(
-      "font-figtree max-w-sm rounded-xl overflow-hidden shadow-lg",
+      "max-w-sm rounded-xl overflow-hidden shadow-lg",
       className
     )}
   >

@@ -11,7 +11,7 @@ export const GuideCard = ({
   onClick?: React.MouseEventHandler<HTMLDivElement>;
 }) => (
   <div
-    className={cn("font-figtree flex w-full", className)}
+    className={cn("flex w-full", className)}
     onClick={onClick ? onClick : undefined}
   >
     {children}

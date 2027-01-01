@@ -4,10 +4,14 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "../components/ui/accordion";
+import { ButtonLink } from "../components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
 import GuidesSection from "./GuidesSection";
 import GuideArticle from "@/app/features/resources/GuideArticle";
+import { FAQ_ITEMS } from "@/lib/content/faq";
+import "react-notion-x/src/styles.css";
+import { ArrowRight } from "lucide-react";
 
 type ResourcesPageProps = {
   searchParams: Promise<{
@@ -27,10 +31,17 @@ export default async function ResourcesPage({
       ? query.title
       : "Guide";
 
+  const mainClassName = [
+    "min-h-screen bg-pn-bg text-pn-ink",
+    "[&_a:focus-visible]:[outline:3px_solid_var(--pn-focus-ring)]",
+    "[&_a:focus-visible]:outline-offset-4",
+    "motion-reduce:[&_a]:transition-none",
+  ].join(" ");
+
   if (guide) {
     return (
-      <main className="min-h-screen bg-white">
-        <div className="mx-auto max-w-6xl px-6 py-12">
+      <main id="main-content" className={mainClassName}>
+        <div className="mx-auto [width:calc(100%_-_7.75rem)] max-w-[82.25rem] home-tablet:[width:calc(100%_-_6rem)] home-stack:[width:calc(100%_-_5rem)] home-phone:[width:calc(100%_-_3.5rem)] py-12">
           <GuideArticle
             key={guide}
             id={guide}
@@ -43,43 +54,43 @@ export default async function ResourcesPage({
   }
 
   return (
-    <main>
+    <main id="main-content" className={mainClassName}>
       {/* Banner */}
       <div className="relative h-[25vh] w-full md:h-[35vh] lg:h-[50vh]">
         <Image
           src="/hero-guides.jpeg"
           fill
-          alt="Picture of hero guides"
+          sizes="100vw"
+          alt="PINUS students gathered together"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-[#0D112D]/50" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-pn-overlay"
+        />
       </div>
 
-      {/* Resources Top */}
-      <section className="bg-white">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-y-6 px-6 py-16 md:grid-cols-[1fr_280px] md:gap-x-12">
+      {/* Resources introduction */}
+      <section className="bg-pn-bg">
+        <div className="mx-auto grid [width:calc(100%_-_7.75rem)] max-w-[82.25rem] home-tablet:[width:calc(100%_-_6rem)] home-stack:[width:calc(100%_-_5rem)] home-phone:[width:calc(100%_-_3.5rem)] grid-cols-1 gap-y-6 py-16 md:grid-cols-[1fr_17.5rem] md:gap-x-12">
           <div className="md:col-start-1 md:row-start-1">
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-red-700">
-              — The PINUS Resource Hub
-            </p>
-
-            <h1 className="mt-5 text-4xl font-bold text-[#25254D]">
+            <h1 className="mt-5 text-[length:clamp(2.25rem,_3.89vw,_3.5rem)] font-bold leading-[1.1072] tracking-[-0.025em] text-pn-ink-heading">
               Resources
             </h1>
           </div>
 
-          <div className="hidden md:col-start-2 md:row-start-1 md:row-span-2 md:flex md:items-center md:justify-center">
+          <div className="hidden md:col-start-2 md:row-start-1 md:row-span-2 md:flex md:items-center md:justify-end">
             <Image
               src="/resources_logo.svg"
               alt=""
               width={240}
               height={240}
-              className="h-auto w-[240px] -translate-x-16"
+              className="h-auto w-[15rem]"
             />
           </div>
 
           <div className="md:col-start-1 md:row-start-2">
-            <p className="max-w-xl text-sm leading-6 text-gray-600">
+            <p className="max-w-xl -translate-y-[0.625rem] text-[length:var(--pn-text-body-lg)] leading-[var(--pn-leading-body-lg)] text-pn-ink-muted home-stack:text-[1rem] home-stack:leading-[1.75rem]">
               Helpful guides from the PINUS community. Explore your options,
               prepare for what’s next, and pick up a few tips from experienced
               students.
@@ -87,21 +98,27 @@ export default async function ResourcesPage({
 
             <nav
               aria-label="Resources sections"
-              className="mt-6 flex flex-wrap gap-3"
+              className="mt-3 flex flex-wrap gap-4 home-phone:flex-col home-phone:items-start"
             >
-              <a
-                href="#guides"
-                className="inline-flex items-center justify-center bg-gray-100 px-5 py-3 text-xs font-semibold uppercase text-[#25254D] transition-colors hover:bg-[#EDCC24]"
-              >
+              <ButtonLink href="#guides">
                 Explore guides
-              </a>
+                <ArrowRight
+                  size={22}
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                  className="shrink-0"
+                />
+              </ButtonLink>
 
-              <a
-                href="#faq"
-                className="inline-flex items-center justify-center bg-gray-100 px-5 py-3 text-xs font-semibold uppercase text-[#25254D] transition-colors hover:bg-[#EDCC24]"
-              >
+              <ButtonLink href="#faq" outline>
                 Read the FAQ
-              </a>
+                <ArrowRight
+                  size={22}
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                  className="shrink-0"
+                />
+              </ButtonLink>
             </nav>
           </div>
         </div>
@@ -111,18 +128,14 @@ export default async function ResourcesPage({
       <GuidesSection type={type} />
 
       {/* FAQ */}
-      <section id="faq" className="scroll-mt-24 bg-white">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-6 py-16 md:grid-cols-[1fr_2fr] md:grid-rows-[auto_1fr] md:gap-x-16 md:gap-y-6">
+      <section id="faq" className="scroll-mt-24 bg-pn-bg">
+        <div className="mx-auto grid [width:calc(100%_-_7.75rem)] max-w-[82.25rem] home-tablet:[width:calc(100%_-_6rem)] home-stack:[width:calc(100%_-_5rem)] home-phone:[width:calc(100%_-_3.5rem)] grid-cols-1 items-start gap-8 py-16 md:grid-cols-[1fr_2fr] md:gap-x-16">
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-red-700">
-              — 02 / FAQ
-            </p>
-
-            <h2 className="mt-4 text-3xl font-bold leading-tight text-[#25254D]">
+            <h2 className="mt-4 text-3xl font-bold leading-tight text-pn-ink-heading">
               Frequently Asked Questions
             </h2>
 
-            <p className="mt-5 text-sm leading-6 text-gray-600">
+            <p className="text-[length:var(--pn-text-body-lg)] leading-[var(--pn-leading-body-lg)] text-pn-ink-muted home-stack:text-[1rem] home-stack:leading-[1.75rem] translate-y-4">
               Quick answers to common questions about PINUS and life at NUS.
             </p>
           </div>
@@ -130,81 +143,46 @@ export default async function ResourcesPage({
           <Accordion
             type="single"
             collapsible
-            defaultValue="item1"
-            className="min-w-0 border-t border-[#25254D]/10 text-[#25254D] [&>*]:border-[#25254D]/10 md:col-start-2 md:row-start-1 md:row-span-2"
+            defaultValue={FAQ_ITEMS[0]?.question}
+            className="min-w-0 border-t border-pn-line text-pn-ink-heading [&>*]:border-pn-line"
           >
-            <AccordionItem value="item1">
-              <AccordionTrigger className="text-left">
-                What is PINUS?
-              </AccordionTrigger>
-              <AccordionContent>
-                PINUS is a student-run organization established to support
-                Indonesian students during their academic journey at the
-                National University of Singapore (NUS). This organization
-                fosters a sense of community, providing a home away from home
-                for Indonesian students, helping them adapt to life in a
-                foreign country, and facilitating academic and social
-                connections.
-              </AccordionContent>
-            </AccordionItem>
+            {FAQ_ITEMS.map((item) => {
+              const link = item.link;
+              const linkIndex = link
+                ? item.answer.indexOf(link.text)
+                : -1;
 
-            <AccordionItem value="item2">
-              <AccordionTrigger className="text-left">
-                How to join PINUS?
-              </AccordionTrigger>
-              <AccordionContent>
-                We’d love to meet you! Get in touch through our{" "}
-                <Link href="/contact-us" className="underline">
-                  contact page
-                </Link>
-                , and we’ll help you find out how to join and get involved.
-              </AccordionContent>
-            </AccordionItem>
+              return (
+                <AccordionItem
+                  key={item.question}
+                  value={item.question}
+                >
+                  <AccordionTrigger className="text-left">
+                    {item.question}
+                  </AccordionTrigger>
 
-            <AccordionItem value="item3">
-              <AccordionTrigger className="text-left">
-                What events organized by PINUS?
-              </AccordionTrigger>
-              <AccordionContent>
-                Our events give students opportunities to meet, connect, and
-                spend time together throughout the year. Visit our{" "}
-                <Link href="/events" className="underline">
-                  events page
-                </Link>{" "}
-                to explore what we’ve been up to and find something you’d
-                like to join.
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="item4">
-              <AccordionTrigger className="text-left">
-                Any religious communities within PINUS?
-              </AccordionTrigger>
-              <AccordionContent>
-                Yes! These include ISCF (Indonesian Students&apos; Christian
-                Fellowship), ICY (Indonesian Catholic Community), and
-                Ukhtis &amp; Akhtis. If you’d like to learn more or connect
-                with one of these communities, reach out through our{" "}
-                <Link href="/contact-us" className="underline">
-                  contact page
-                </Link>
-                , and we’ll help point you in the right direction.
-              </AccordionContent>
-            </AccordionItem>
+                  <AccordionContent className="text-[length:var(--pn-text-body-lg)] leading-[var(--pn-leading-body-lg)] text-pn-ink-muted home-stack:text-[1rem] home-stack:leading-[1.75rem]">
+                    {link && linkIndex !== -1 ? (
+                      <>
+                        {item.answer.slice(0, linkIndex)}
+                        <Link
+                          href={link.href}
+                          className="text-pn-link underline hover:text-pn-link-hover"
+                        >
+                          {link.text}
+                        </Link>
+                        {item.answer.slice(
+                          linkIndex + link.text.length
+                        )}
+                      </>
+                    ) : (
+                      item.answer
+                    )}
+                  </AccordionContent>
+                </AccordionItem>
+              );
+            })}
           </Accordion>
-
-          <div className="text-center md:col-start-1 md:row-start-2 md:text-left">
-            <p className="text-sm font-semibold text-[#25254D]">
-              Still have a question?
-            </p>
-
-            <Link
-              href="/contact-us"
-              className="mt-6 inline-flex bg-[#EDCC24] px-6 py-4 text-sm font-semibold uppercase text-[#25254D] transition-colors hover:bg-[#D8B91D]"
-            >
-              Get in touch
-            </Link>
-          </div>
         </div>
       </section>
     </main>

@@ -1,80 +1,109 @@
 import React from "react";
+import Link from "next/link";
 import { cn } from "../lib/utils";
 
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonStyleProps {
   className?: string;
   variant?: keyof typeof buttonVariant;
   size?: keyof typeof buttonSize;
   outline?: boolean;
-  rounding?: "full" | "3xl" | "2xl" | "xl" | "lg" | "md" | "sm" | "none";
+  rounding?: "full" | "3xl" | "2xl" | "xl" | "lg" | "md" | "sm" | "none" | "base";
 }
 
+type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
+  ButtonStyleProps;
+
+type ButtonLinkProps = React.ComponentProps<typeof Link> & ButtonStyleProps;
+
+// Each variant sets its colour once as --button; buttonFill below uses it.
 const buttonVariant = {
   blue: {
-    solid: "text-white bg-blue-main hover:bg-blue-main/90",
-    outline: "text-blue-main border border-blue-main hover:bg-blue-main-10",
+    solid: "[--button:var(--pn-primary)] text-pn-on-primary",
+    outline: "[--button:var(--pn-primary)] text-pn-primary",
   },
   yellow: {
-    solid: "text-white bg-yellow-main hover:bg-yellow-main/90",
-    outline:
-      "text-yellow-main border border-yellow-main hover:bg-yellow-main-10",
+    solid: "[--button:var(--pn-brand-yellow)] text-pn-on-yellow",
+    outline: "[--button:var(--pn-brand-yellow)] text-pn-tone-yellow-ink",
   },
   red: {
-    solid: "text-white bg-red-main hover:bg-red-main/90",
-    outline: "text-red-main border border-red-main hover:bg-red-main-10",
+    solid: "[--button:var(--pn-brand-red)] text-pn-on-accent",
+    outline: "[--button:var(--pn-brand-red)] text-pn-brand-red",
   },
   black: {
-    solid: "text-white bg-black-main hover:bg-black-main/90",
-    outline: "text-black-main border border-black-main hover:bg-black-main-10",
+    solid: "[--button:var(--pn-ink)] text-pn-bg",
+    outline: "[--button:var(--pn-ink)] text-pn-ink",
   },
+};
+
+// Hover: solid fades its background to 90%, outline tints its background by 10%.
+const buttonFill = {
+  solid:
+    "border-transparent bg-[color:var(--button)] hover:bg-[color-mix(in_srgb,var(--button)_90%,transparent)]",
+  outline:
+    "border-[color:var(--button)] hover:bg-[color-mix(in_srgb,var(--button)_10%,transparent)]",
 };
 
 const buttonSize = {
   sm: "py-1 px-2 text-sm",
   md: "py-1.5 px-3.5 text-base",
   lg: "py-3 px-6 text-lg",
+  cta: "gap-2 py-2 px-4 text-[1.125rem] leading-[1.625rem] home-stack:text-[1rem] home-stack:leading-[1.5rem]",
 };
 
+function buttonClasses({
+  className,
+  variant = "blue",
+  size = "md",
+  outline = false,
+  rounding = "xl",
+}: ButtonStyleProps) {
+  const style = outline ? "outline" : "solid";
+
+  return cn(
+    buttonVariant[variant][style],
+    buttonSize[size],
+    "border-2 transition-colors duration-200",
+    buttonFill[style],
+    rounding === "base"
+      ? "rounded-[var(--pn-radius-button)]"
+      : `rounded-${rounding}`,
+    className
+  );
+}
+
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  (
-    {
-      className,
-      variant = "blue",
-      size = "md",
-      outline = false,
-      rounding = "xl",
-      ...props
-    },
-    ref
-  ) => {
-    const variantStyle = outline
-      ? buttonVariant[variant].outline
-      : buttonVariant[variant].solid;
-
-    const borderRadiusClass =
-      rounding === "none"
-        ? "rounded-none"
-        : rounding === "full"
-        ? "rounded-full"
-        : `rounded-${rounding}`;
-
-    return (
-      <button
-        className={cn(
-          "font-figtree",
-          variantStyle,
-          buttonSize[size],
-          "transition-colors duration-200",
-          borderRadiusClass,
-          className
-        )}
-        ref={ref}
-        {...props}
-      />
-    );
-  }
+  ({ className, variant, size, outline, rounding, ...props }, ref) => (
+    <button
+      className={buttonClasses({ className, variant, size, outline, rounding })}
+      ref={ref}
+      {...props}
+    />
+  )
 );
 
 Button.displayName = "Button";
+
+/** A link that looks like a button. Use Button for actions, this for navigation. */
+export function ButtonLink({
+  className,
+  variant = "red",
+  size = "cta",
+  outline,
+  rounding = "base",
+  ...props
+}: ButtonLinkProps) {
+  return (
+    <Link
+      className={buttonClasses({
+        className: cn("inline-flex items-center justify-center", className),
+        variant,
+        size,
+        outline,
+        rounding,
+      })}
+      {...props}
+    />
+  );
+}
 
 export default Button;
